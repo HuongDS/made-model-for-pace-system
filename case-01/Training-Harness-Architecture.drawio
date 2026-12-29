@@ -1,0 +1,453 @@
+<mxfile host="app.diagrams.net" modified="2026-12-29T06:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <!-- ==================== TAB 1: OVERVIEW (DE HIEU) ==================== -->
+  <diagram id="commander-harness-overview" name="1. Overview (Dễ hiểu)">
+    <mxGraphModel dx="1440" dy="880" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="880" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- TITLE -->
+        <mxCell id="ov_title" value="&lt;div style=&quot;font-size:20px;font-weight:700;color:#0F172A;&quot;&gt;TỔNG QUAN HỆ THỐNG TRAIN: MODEL CHỈ HUY + HARNESS (CASE-01)&lt;/div&gt;&lt;div style=&quot;font-size:13px;color:#475569;margin-top:4px;&quot;&gt;Vòng lặp tự động: Ra lệnh → Train 5 model nhỏ → Chấm độc lập → Giữ bản tốt hơn → Đưa vào Case-01&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=20;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="1360" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- 0. HUMAN GOAL -->
+        <mxCell id="ov_human" value="&lt;b&gt;Người dùng (Rào chắn)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Đặt mục tiêu (F1, tốc độ)&lt;br&gt;&amp;amp; giới hạn chi phí&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=16;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.8;fontColor=#0F172A;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="230" height="92" as="geometry" />
+        </mxCell>
+
+        <!-- 1. COMMANDER -->
+        <mxCell id="ov_cmd" value="&lt;b style=&quot;font-size:15px;&quot;&gt;1. Model Chỉ Huy (Commander LLM)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Chọn model cần train • Đề xuất cấu hình thử nghiệm&lt;br&gt;Đọc báo cáo lỗi để cải thiện vòng sau&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#F3E8FF;strokeColor=#7C3AED;strokeWidth=2.5;fontColor=#4C1D95;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="410" y="140" width="490" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 2. HARNESS + 5 SMALL MODELS -->
+        <mxCell id="ov_harness_grp" value="2. KHUNG HARNESS — TỰ ĐỘNG TRAIN 5 MODEL NHỎ CHUYÊN BIỆT" style="swimlane;whiteSpace=wrap;html=1;startSize=34;rounded=1;arcSize=8;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontStyle=1;fontSize=13;fontColor=#1E40AF;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="330" y="320" width="650" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_m1" value="&lt;b&gt;Router&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Phân loại lượt&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="ov_harness_grp">
+          <mxGeometry x="20" y="58" width="110" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_m2" value="&lt;b&gt;EOT&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Bắt dứt lời&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="ov_harness_grp">
+          <mxGeometry x="145" y="58" width="110" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_m3" value="&lt;b&gt;Overlap&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Bắt nói đè&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="ov_harness_grp">
+          <mxGeometry x="270" y="58" width="110" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_m4" value="&lt;b&gt;Evaluator&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;So Rubric&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="ov_harness_grp">
+          <mxGeometry x="395" y="58" width="110" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="ov_m5" value="&lt;b&gt;Examiner&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px;&quot;&gt;Hỏi xoáy&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="ov_harness_grp">
+          <mxGeometry x="520" y="58" width="110" height="96" as="geometry" />
+        </mxCell>
+
+        <!-- 3. DATA STORE -->
+        <mxCell id="ov_data" value="&lt;b style=&quot;font-size:14px;&quot;&gt;3. Kho Dữ Liệu&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Log ca thi thật&lt;br&gt;+ Mẫu Teacher sinh&lt;/span&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="60" y="345" width="200" height="145" as="geometry" />
+        </mxCell>
+
+        <!-- 4. INDEPENDENT EVAL -->
+        <mxCell id="ov_eval" value="&lt;b style=&quot;font-size:15px;&quot;&gt;4. Chấm Điểm Độc Lập (Eval + Bộ Test Khóa)&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Đo độ chính xác &amp;amp; tốc độ trên tập Test bất biến&lt;br&gt;(Model Chỉ Huy không được thấy tập Test → chống học tủ)&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#DBEAFE;strokeColor=#DC2626;strokeWidth=2.2;fontColor=#1E3A8A;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="410" y="600" width="490" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- 5. KEEP / DISCARD GATE -->
+        <mxCell id="ov_gate" value="&lt;b style=&quot;font-size:14px;&quot;&gt;5. Cổng Giữ / Hủy&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Tốt hơn bản cũ?&lt;/span&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;size=20;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2.2;fontColor=#78350F;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="355" width="270" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- 6. DEPLOY TO CASE-01 -->
+        <mxCell id="ov_deploy" value="&lt;b style=&quot;font-size:14px;&quot;&gt;6. Kiểm thử &amp;amp; Đưa vào Case-01&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;&quot;&gt;Chạy song song (Shadow) → Thay vào hệ thống&lt;br&gt;Log ca thi mới quay lại làm dữ liệu train&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#0F766E;strokeColor=#115E59;strokeWidth=2.2;fontColor=#FFFFFF;fontSize=13;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1055" y="600" width="345" height="112" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CLEAN ARROWS (ZERO CROSSINGS) ==================== -->
+        <mxCell id="ov_e_human_cmd" value="Mục tiêu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#475569;strokeWidth=2.2;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_human" target="ov_cmd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov_e_cmd_harness" value="Ra lệnh train (config)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#7C3AED;strokeWidth=2.5;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_cmd" target="ov_harness_grp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov_e_data_harness" value="Cấp data" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#16A34A;strokeWidth=2.2;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_data" target="ov_harness_grp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov_e_harness_eval" value="Model mới vừa train" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2.5;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_harness_grp" target="ov_eval">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov_e_eval_gate" value="Kết quả chấm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2.5;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_eval" target="ov_gate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="634" />
+              <mxPoint x="1030" y="415" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ov_e_gate_cmd" value="Kém hơn (DISCARD) → Báo lỗi để Chỉ Huy chỉnh &amp; train lại" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#DC2626;strokeWidth=2.4;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_gate" target="ov_cmd">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1235" y="196" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ov_e_gate_deploy" value="Tốt hơn (KEEP)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.52;entryY=0;entryDx=0;entryDy=0;strokeColor=#16A34A;strokeWidth=2.6;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_gate" target="ov_deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ov_e_deploy_data" value="Vòng tuần hoàn dữ liệu (Data Flywheel): Log chạy thật quay lại làm dữ liệu train vòng sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#16A34A;strokeWidth=2.2;endArrow=classic;fontSize=12;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="ov_deploy" target="ov_data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1228" y="805" />
+              <mxPoint x="160" y="805" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 2: CHI TIET ==================== -->
+  <diagram id="commander-ml-harness" name="2. Chi tiết (Full Architecture)">
+    <mxGraphModel dx="2260" dy="1460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2260" pageHeight="1460" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== HEADER & LEGEND ==================== -->
+        <mxCell id="hdr_title" value="&lt;div style=&quot;font-size:18px;font-weight:700;color:#0F172A;&quot;&gt;KIẾN TRÚC HỆ THỐNG TRAIN MODEL NHỎ: COMMANDER MODEL + ML HARNESS (CASE-01)&lt;/div&gt;&lt;div style=&quot;font-size:12px;color:#475569;margin-top:4px;&quot;&gt;1 Model Chỉ Huy (LLM) điều phối vòng lặp Train → Eval độc lập → Keep/Discard → Shadow Replay cho 5 model chuyên biệt&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="16" width="1080" height="64" as="geometry" />
+        </mxCell>
+
+        <mxCell id="hdr_legend" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="16" width="1090" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_cmd" value="Commander / Teacher LLM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;fontColor=#4C1D95;fontSize=11;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1146" y="32" width="165" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_core" value="Harness Engine (Code)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=11;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1322" y="32" width="148" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_worker" value="Task Worker (Small ML/SLM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#78350F;fontSize=11;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="32" width="175" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_data" value="Dataset / Registry" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#14532D;fontSize=11;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1665" y="32" width="125" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_deploy" value="Shadow / Case-01" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;fontColor=#115E59;fontSize=11;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1800" y="32" width="122" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_line_desc" value="&lt;b&gt;Nét liền:&lt;/b&gt; Lệnh / Luồng train&lt;br&gt;&lt;span style=&quot;color:#DC2626;&quot;&gt;&lt;b&gt;Nét đứt đỏ:&lt;/b&gt; Vòng phản hồi lỗi&lt;/span&gt; | &lt;span style=&quot;color:#16A34A;&quot;&gt;&lt;b&gt;Xanh lá:&lt;/b&gt; Data / Keep&lt;/span&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="1932" y="24" width="278" height="48" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TANG 1: COMMANDER LAYER ==================== -->
+        <mxCell id="grp_cmd" value="TẦNG 1: COMMANDER LAYER — MODEL CHỈ HUY &amp; RÀO CHẮN AN TOÀN (CHỈ ĐỌC METRICS + LỖI TẬP VAL, KHÔNG THẤY TẬP TEST)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=4;fillColor=#FAF5FF;strokeColor=#7C3AED;strokeWidth=1.8;fontStyle=1;fontSize=12;fontColor=#6B21A8;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="102" width="2130" height="200" as="geometry" />
+        </mxCell>
+
+        <mxCell id="HUMAN_GUARD" value="&lt;b&gt;Human Config &amp;amp; Guardrails (Rào chắn)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Đặt mục tiêu SLA (F1, Latency &amp;lt;15ms, Leakage = 0%)&lt;br&gt;• Giới hạn Budget (max vòng lặp, thời gian GPU, chi phí API)&lt;br&gt;• &lt;b&gt;Khóa cứng Golden Test Set&lt;/b&gt; (Commander không được đọc)&lt;br&gt;• Duyệt cuối trước khi đẩy lên Case-01 (nếu bật)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_cmd">
+          <mxGeometry x="25" y="42" width="430" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="COMMANDER" value="&lt;b&gt;Commander Model (Strong LLM — Claude / Gemini Pro / GPT)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;1. &lt;b&gt;Chọn Task &amp;amp; Chiến lược:&lt;/b&gt; quyết định train model nào tiếp theo (ưu tiên model chưa đạt SLA)&lt;br&gt;2. &lt;b&gt;Đề xuất cấu hình thử nghiệm:&lt;/b&gt; sinh &lt;code&gt;run_config.yaml&lt;/code&gt; (hyperparameters, features, class weights, LoRA rank)&lt;br&gt;3. &lt;b&gt;Phân tích lỗi (Error Analysis):&lt;/b&gt; đọc &lt;code&gt;metrics.json&lt;/code&gt; &amp;amp; các mẫu dự đoán sai trên tập &lt;b&gt;Val&lt;/b&gt; để chẩn đoán nguyên nhân&lt;br&gt;4. &lt;b&gt;Điều chỉnh vòng tiếp theo:&lt;/b&gt; chỉnh tham số, đổi kiến trúc nhỏ, hoặc gọi Teacher sinh thêm mẫu ở vùng hay sai&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3E8FF;strokeColor=#7C3AED;strokeWidth=2;fontColor=#4C1D95;fontSize=12;spacingLeft=14;spacingRight=10;fontFamily=Segoe UI;" vertex="1" parent="grp_cmd">
+          <mxGeometry x="520" y="42" width="990" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="DECISION" value="&lt;b&gt;Cổng Quyết định (Keep / Discard Gate)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• &lt;b&gt;KEEP:&lt;/b&gt; Metric vượt Baseline → lưu vào Registry&lt;br&gt;• &lt;b&gt;DISCARD:&lt;/b&gt; Kém hơn → hủy &amp;amp; báo Commander sửa&lt;br&gt;• &lt;b&gt;GEN_DATA:&lt;/b&gt; Thiếu mẫu khó → gọi Teacher sinh thêm&lt;br&gt;• &lt;b&gt;STOP:&lt;/b&gt; Đạt đủ SLA hoặc chạm trần Budget&lt;/div&gt;" style="shape=hexagon;perimeter=hexagonPerimeter2;whiteSpace=wrap;html=1;fixedSize=1;size=18;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.8;fontColor=#78350F;fontSize=12;spacingLeft=16;spacingRight=14;fontFamily=Segoe UI;" vertex="1" parent="grp_cmd">
+          <mxGeometry x="1585" y="42" width="520" height="140" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TANG 2: HARNESS ORCHESTRATION CORE ==================== -->
+        <mxCell id="grp_core" value="TẦNG 2: HARNESS ORCHESTRATION CORE — CODE CHUẨN HÓA, KIỂM SOÁT LỆNH &amp; SINH DỮ LIỆU TEACHER" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=4;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontStyle=1;fontSize=12;fontColor=#1E40AF;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="2130" height="175" as="geometry" />
+        </mxCell>
+
+        <mxCell id="TEACHER_GEN" value="&lt;b&gt;Teacher Data Generator (Cloud LLM)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Chỉ chạy khi Commander yêu cầu &lt;code&gt;GEN_DATA&lt;/code&gt;&lt;br&gt;• Sinh thêm mẫu ở các case hay nhầm (Hard Negatives)&lt;br&gt;• Tự lọc trùng (Dedup) &amp;amp; chuẩn hóa schema JSONL&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F3E8FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#4C1D95;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_core">
+          <mxGeometry x="25" y="42" width="430" height="114" as="geometry" />
+        </mxCell>
+
+        <mxCell id="RUNNER" value="&lt;b&gt;Harness Runner &amp;amp; Job Scheduler (Python)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Nhận &lt;code&gt;run_config.yaml&lt;/code&gt; từ Commander → Validate schema &amp;amp; Budget&lt;br&gt;• Cấp phát tài nguyên (CPU cho Nhóm 1, GPU cho Nhóm 2)&lt;br&gt;• Chạy tuần tự / song song Worker &amp;amp; bắt timeout / crash an toàn&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E3A8A;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_core">
+          <mxGeometry x="520" y="42" width="540" height="114" as="geometry" />
+        </mxCell>
+
+        <mxCell id="CONTRACT" value="&lt;b&gt;Unified Task Contract (Adapter Interface chuẩn)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Mọi Worker bắt buộc cài đúng 4 hàm chuẩn:&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;code&gt;load_data()&lt;/code&gt; → &lt;code&gt;train()&lt;/code&gt; → &lt;code&gt;export_onnx_or_lora()&lt;/code&gt; → &lt;code&gt;predict()&lt;/code&gt;&lt;br&gt;• Giúp cắm rút model nhỏ ↔ Cloud LLM trong Case-01 không sửa code lõi&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_core">
+          <mxGeometry x="1120" y="42" width="550" height="114" as="geometry" />
+        </mxCell>
+
+        <mxCell id="EXP_LOG" value="&lt;b&gt;Run History / Audit Log&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Lưu mọi cấu hình đã thử (git/YAML)&lt;br&gt;• Chống Commander lặp lại thử nghiệm cũ&lt;br&gt;• Tái lập (reproducible) 100% kết quả&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_core">
+          <mxGeometry x="1725" y="42" width="380" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TANG 3: 5 TASK WORKERS ==================== -->
+        <mxCell id="grp_workers" value="TẦNG 3: 5 TASK WORKERS CHẠY TRONG HARNESS — MỖI MODEL 1 NHIỆM VỤ SPECIFIC (NHÓM 1: CPU ONNX • NHÓM 2: DISTILLED SLM)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=4;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1.6;fontStyle=1;fontSize=12;fontColor=#92400E;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="560" width="2130" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="W1_ROUTER" value="&lt;b&gt;1. router_intent_model&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#B45309;&quot;&gt;Tầng 2 Case-01 • Nhóm 1 (CPU)&lt;/i&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;• &lt;b&gt;Task:&lt;/b&gt; Phân loại ANSWER / REPEAT / CLARIFY / SKIP / OFF_TOPIC&lt;br&gt;• &lt;b&gt;Model:&lt;/b&gt; TF-IDF + LightGBM hoặc PhoBERT-small (ONNX)&lt;br&gt;• &lt;b&gt;Target:&lt;/b&gt; Macro-F1 cao, &amp;lt;15ms&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;spacingLeft=10;spacingRight=8;fontFamily=Segoe UI;" vertex="1" parent="grp_workers">
+          <mxGeometry x="25" y="45" width="390" height="168" as="geometry" />
+        </mxCell>
+
+        <mxCell id="W2_EOT" value="&lt;b&gt;2. semantic_eot_model&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#B45309;&quot;&gt;Tầng 1 Case-01 • Nhóm 1 (CPU)&lt;/i&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;• &lt;b&gt;Task:&lt;/b&gt; Dự đoán SV dứt lời thật (0/1), tránh cắt lúc ngập ngừng&lt;br&gt;• &lt;b&gt;Model:&lt;/b&gt; LightGBM / MLP hoặc Tiny Transformer (ONNX)&lt;br&gt;• &lt;b&gt;Target:&lt;/b&gt; Giảm False Interrupt &amp;amp; Delay&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;spacingLeft=10;spacingRight=8;fontFamily=Segoe UI;" vertex="1" parent="grp_workers">
+          <mxGeometry x="448" y="45" width="390" height="168" as="geometry" />
+        </mxCell>
+
+        <mxCell id="W3_OVERLAP" value="&lt;b&gt;3. overlap_conf_calibrator&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#B45309;&quot;&gt;Tầng 1 Case-01 • Nhóm 1 (CPU)&lt;/i&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;• &lt;b&gt;Task:&lt;/b&gt; Gắn cờ OK / OVERLAP / LOW_CONF từ đặc trưng CAM++&lt;br&gt;• &lt;b&gt;Model:&lt;/b&gt; LightGBM / Logistic Regression (ONNX)&lt;br&gt;• &lt;b&gt;Target:&lt;/b&gt; Precision/Recall cao, ECE thấp&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;spacingLeft=10;spacingRight=8;fontFamily=Segoe UI;" vertex="1" parent="grp_workers">
+          <mxGeometry x="871" y="45" width="390" height="168" as="geometry" />
+        </mxCell>
+
+        <mxCell id="W4_EVAL" value="&lt;b&gt;4. rubric_evaluator_model&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#B45309;&quot;&gt;Tầng 2 Case-01 • Nhóm 2 (Distill)&lt;/i&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;• &lt;b&gt;Task:&lt;/b&gt; So khớp Rubric theo từng SV &amp;amp; trích Proof JSON&lt;br&gt;• &lt;b&gt;Model:&lt;/b&gt; Cross-Encoder (BGE-M3) hoặc Qwen2.5-1.5B/3B (LoRA)&lt;br&gt;• &lt;b&gt;Target:&lt;/b&gt; Đồng thuận Teacher, JSON Valid&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;spacingLeft=10;spacingRight=8;fontFamily=Segoe UI;" vertex="1" parent="grp_workers">
+          <mxGeometry x="1294" y="45" width="390" height="168" as="geometry" />
+        </mxCell>
+
+        <mxCell id="W5_EXAM" value="&lt;b&gt;5. examiner_followup_model&lt;/b&gt;&lt;br&gt;&lt;i style=&quot;font-size:11px;color:#B45309;&quot;&gt;Tầng 2 Case-01 • Nhóm 2 (Tùy chọn)&lt;/i&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;• &lt;b&gt;Task:&lt;/b&gt; Sinh câu hỏi xoáy / bổ sung / mở rộng (Information Barrier)&lt;br&gt;• &lt;b&gt;Model:&lt;/b&gt; Fine-tune Qwen2.5-3B/7B (LoRA từ Teacher)&lt;br&gt;• &lt;b&gt;Target:&lt;/b&gt; Leakage = 0%, Relevance cao&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontColor=#78350F;fontSize=12;spacingLeft=10;spacingRight=8;fontFamily=Segoe UI;" vertex="1" parent="grp_workers">
+          <mxGeometry x="1717" y="45" width="388" height="168" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TANG 4: DATA & INDEPENDENT EVALUATION ==================== -->
+        <mxCell id="grp_eval" value="TẦNG 4: DỮ LIỆU, CHẤM BENCHMARK ĐỘC LẬP &amp; KHO MODEL (CHỐNG HỌC TỦ / DATA LEAKAGE)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=4;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.6;fontStyle=1;fontSize=12;fontColor=#166534;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="850" width="2130" height="235" as="geometry" />
+        </mxCell>
+
+        <mxCell id="TRAIN_DATA" value="&lt;b&gt;Train / Val Dataset Store&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;font-size:11px;margin-top:4px;&quot;&gt;JSONL / Parquet theo từng task&lt;br&gt;• Log ca thi thật (Case-01)&lt;br&gt;• Dữ liệu Teacher sinh &amp;amp; lọc&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="grp_eval">
+          <mxGeometry x="25" y="48" width="390" height="162" as="geometry" />
+        </mxCell>
+
+        <mxCell id="GOLDEN_TEST" value="&lt;b&gt;Locked Golden Test Set&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;font-size:11px;margin-top:4px;&quot;&gt;Bất biến • Giảng viên duyệt nhãn&lt;br&gt;&lt;b style=&quot;color:#DC2626;&quot;&gt;Commander KHÔNG được truy cập&lt;/b&gt;&lt;br&gt;Chỉ dùng chấm điểm công bằng&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DCFCE7;strokeColor=#DC2626;strokeWidth=2;fontColor=#14532D;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="grp_eval">
+          <mxGeometry x="475" y="48" width="390" height="162" as="geometry" />
+        </mxCell>
+
+        <mxCell id="EVAL_ENGINE" value="&lt;b&gt;Independent Evaluation Engine &amp;amp; Benchmark Tracker&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Tự động chấm model vừa train trên &lt;b&gt;Val&lt;/b&gt; &amp;amp; &lt;b&gt;Golden Test&lt;/b&gt; (chỉ gửi mẫu sai từ &lt;b&gt;Val&lt;/b&gt; cho Commander)&lt;br&gt;• Đo đủ 2 chiều: &lt;b&gt;Chất lượng&lt;/b&gt; (F1, Accuracy, Leakage=0%) + &lt;b&gt;Tốc độ&lt;/b&gt; (p95 Latency, RAM)&lt;br&gt;• So sánh &lt;code&gt;Candidate Model&lt;/code&gt; vs &lt;code&gt;Current Best (Baseline)&lt;/code&gt; → xuất &lt;code&gt;metrics.json&lt;/code&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.8;fontColor=#1E3A8A;fontSize=12;spacingLeft=12;spacingRight=10;fontFamily=Segoe UI;" vertex="1" parent="grp_eval">
+          <mxGeometry x="935" y="55" width="600" height="148" as="geometry" />
+        </mxCell>
+
+        <mxCell id="REGISTRY" value="&lt;b&gt;Model Registry (Versioned)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;font-size:11px;margin-top:4px;&quot;&gt;Chỉ lưu các bản đã qua cổng KEEP&lt;br&gt;• File &lt;code&gt;.onnx&lt;/code&gt; (CPU) / &lt;code&gt;LoRA&lt;/code&gt; weights&lt;br&gt;• Kèm &lt;code&gt;metrics.json&lt;/code&gt; &amp;amp; version tag&lt;/div&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.8;fontColor=#14532D;fontSize=12;fontFamily=Segoe UI;" vertex="1" parent="grp_eval">
+          <mxGeometry x="1605" y="48" width="500" height="162" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== TANG 5: SHADOW REPLAY & DEPLOYMENT ==================== -->
+        <mxCell id="grp_deploy" value="TẦNG 5: KIỂM CHỨNG THỰC TẾ (SHADOW REPLAY) &amp; ĐƯA VÀO VẬN HÀNH CASE-01 (DATA FLYWHEEL)" style="swimlane;whiteSpace=wrap;html=1;startSize=30;rounded=1;arcSize=4;fillColor=#F0FDFA;strokeColor=#0D9488;strokeWidth=1.6;fontStyle=1;fontSize=12;fontColor=#115E59;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1135" width="2130" height="225" as="geometry" />
+        </mxCell>
+
+        <mxCell id="FLYWHEEL_NOTE" value="&lt;b&gt;Nguyên lý hoạt động của Vòng lặp Commander + Harness:&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:5px;&quot;&gt;1. &lt;b&gt;Chỉ huy nhưng không tự sửa bài chấm:&lt;/b&gt; Commander đề xuất config &amp;amp; đọc lỗi trên tập &lt;b&gt;Val&lt;/b&gt;, nhưng điểm quyết định do &lt;b&gt;Eval Engine&lt;/b&gt; chấm độc lập trên &lt;b&gt;Golden Test&lt;/b&gt;.&lt;br&gt;2. &lt;b&gt;Chỉ giữ bản tốt hơn (Keep/Discard):&lt;/b&gt; Mọi lần train tệ hơn Baseline đều bị hủy tự động — đảm bảo chất lượng chỉ đi lên.&lt;br&gt;3. &lt;b&gt;Data Flywheel:&lt;/b&gt; Khi đưa model vào Case-01 chạy thật, log ca thi mới lại chảy ngược về &lt;b&gt;Train/Val Store&lt;/b&gt; để train bản tiếp theo ngày càng chuẩn.&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;spacingLeft=14;spacingRight=10;fontFamily=Segoe UI;" vertex="1" parent="grp_deploy">
+          <mxGeometry x="25" y="45" width="840" height="154" as="geometry" />
+        </mxCell>
+
+        <mxCell id="SHADOW_GATE" value="&lt;b&gt;Shadow Replay Gate (Phát lại log ca thi thật)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Chạy song song &lt;b&gt;Model nhỏ mới&lt;/b&gt; vs &lt;b&gt;Cloud LLM&lt;/b&gt; trên log cũ&lt;br&gt;• So sánh độ lệch hành vi từng lượt &amp;amp; độ trễ End-to-End&lt;br&gt;• Đạt ngưỡng an toàn → mới mở khóa đưa lên Case-01&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.8;fontColor=#115E59;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_deploy">
+          <mxGeometry x="935" y="48" width="600" height="148" as="geometry" />
+        </mxCell>
+
+        <mxCell id="CASE01_PROD" value="&lt;b&gt;Hệ thống Case-01 Runtime (Production / Test)&lt;/b&gt;&lt;br&gt;&lt;div style=&quot;text-align:left;font-size:11px;margin-top:4px;&quot;&gt;• Hot-Swap qua Adapter (&lt;code&gt;cloud_llm&lt;/code&gt; → &lt;code&gt;local_onnx_v2&lt;/code&gt;)&lt;br&gt;• Chạy trực tiếp trên Backend CPU / Server trường&lt;br&gt;• Xuất log ca thi thực tế quay lại làm dữ liệu train vòng sau&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#0F766E;strokeColor=#115E59;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;spacingLeft=12;fontFamily=Segoe UI;" vertex="1" parent="grp_deploy">
+          <mxGeometry x="1605" y="48" width="500" height="148" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES: TANG 1 & TANG 2 ==================== -->
+        <mxCell id="e_guard_cmd" value="Goal, SLA &amp; Budget" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#475569;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#334155;labelBackgroundColor=#FAF5FF;fontFamily=Segoe UI;" edge="1" parent="1" source="HUMAN_GUARD" target="COMMANDER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cmd_runner" value="Lệnh train: run_config.yaml" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#7C3AED;strokeWidth=2.2;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#4C1D95;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="COMMANDER" target="RUNNER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_runner_contract" value="Áp chuẩn Interface" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#2563EB;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontSize=10;fontColor=#1E40AF;labelBackgroundColor=#EFF6FF;fontFamily=Segoe UI;" edge="1" parent="1" source="RUNNER" target="CONTRACT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_contract_log" value="Ghi lịch sử chạy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.6;endArrow=classic;fontSize=10;fontColor=#334155;labelBackgroundColor=#EFF6FF;fontFamily=Segoe UI;" edge="1" parent="1" source="CONTRACT" target="EXP_LOG">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_log_cmd" value="Tránh lặp lại config cũ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.2;exitY=0;exitDx=0;exitDy=0;entryX=0.88;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;fontSize=10;fontColor=#334155;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="EXP_LOG" target="COMMANDER">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1831" y="324" />
+              <mxPoint x="1421" y="324" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== EDGES: RUNNER -> 5 WORKERS (CLEAN BUS AT y=536) ==================== -->
+        <mxCell id="e_run_w1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="RUNNER" target="W1_ROUTER">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="536" />
+              <mxPoint x="250" y="536" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_w2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="RUNNER" target="W2_EOT">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="536" />
+              <mxPoint x="673" y="536" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_w3" value="Điều phối chạy từng Worker theo lệnh Commander" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#1E40AF;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="RUNNER" target="W3_OVERLAP">
+          <mxGeometry x="-0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="536" />
+              <mxPoint x="1096" y="536" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_w4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="RUNNER" target="W4_EVAL">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="536" />
+              <mxPoint x="1519" y="536" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_run_w5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="RUNNER" target="W5_EXAM">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="536" />
+              <mxPoint x="1941" y="536" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== EDGES: WORKERS -> EVAL ENGINE (CLEAN BUS AT y=812) ==================== -->
+        <mxCell id="e_w1_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="W1_ROUTER" target="EVAL_ENGINE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="812" />
+              <mxPoint x="1265" y="812" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_w2_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="W2_EOT" target="EVAL_ENGINE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="673" y="812" />
+              <mxPoint x="1265" y="812" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_w3_eval" value="Xuất Candidate Model (.onnx / LoRA) sang chấm độc lập" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#92400E;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="W3_OVERLAP" target="EVAL_ENGINE">
+          <mxGeometry x="-0.15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1096" y="812" />
+              <mxPoint x="1265" y="812" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_w4_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="W4_EVAL" target="EVAL_ENGINE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1519" y="812" />
+              <mxPoint x="1265" y="812" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_w5_eval" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#D97706;strokeWidth=2;endArrow=classic;" edge="1" parent="1" source="W5_EXAM" target="EVAL_ENGINE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1941" y="812" />
+              <mxPoint x="1265" y="812" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== EDGES: DATA & EVAL ENGINE ==================== -->
+        <!-- Teacher Data Generator -> Train/Val Store (Left clean rail x=16) -->
+        <mxCell id="e_teacher_data" value="Nạp mẫu mới (JSONL)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;horizontal=0;" edge="1" parent="1" source="TEACHER_GEN" target="TRAIN_DATA">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="14" y="439" />
+              <mxPoint x="14" y="955" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Train/Val Data -> Workers (Dashed green up into Tầng 3) -->
+        <mxCell id="e_data_workers" value="Nạp tập Train / Val cho Workers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.25;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#16A34A;strokeWidth=1.8;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="TRAIN_DATA" target="W1_ROUTER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Golden Test -> Eval Engine -->
+        <mxCell id="e_golden_eval" value="Chấm độc lập&lt;br&gt;(Không lộ Test)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#F0FDF4;fontFamily=Segoe UI;" edge="1" parent="1" source="GOLDEN_TEST" target="EVAL_ENGINE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FEEDBACK LOOP: EVAL ENGINE -> DECISION -> COMMANDER ==================== -->
+        <!-- Eval Engine -> Decision (Far-right dedicated feedback rail x=2212) -->
+        <mxCell id="e_eval_decision" value="Báo cáo metrics.json + Mẫu sai tập Val → Cổng Quyết định" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#DC2626;strokeWidth=2.2;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;horizontal=0;" edge="1" parent="1" source="EVAL_ENGINE" target="DECISION">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1265" y="1108" />
+              <mxPoint x="2212" y="1108" />
+              <mxPoint x="2212" y="214" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Decision -> Commander (DISCARD / RETRY loop) -->
+        <mxCell id="e_dec_cmd" value="DISCARD / Phân tích lỗi&lt;br&gt;→ Chỉnh config vòng sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#DC2626;labelBackgroundColor=#FAF5FF;fontFamily=Segoe UI;" edge="1" parent="1" source="DECISION" target="COMMANDER">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Commander -> Teacher Generator (GEN_DATA) -->
+        <mxCell id="e_cmd_teacher" value="Yêu cầu GEN_DATA&lt;br&gt;(vùng hay sai)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.08;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#5B21B6;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="COMMANDER" target="TEACHER_GEN">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="629" y="320" />
+              <mxPoint x="313" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Decision -> Registry (KEEP / PROMOTE via inner-right green rail x=2182) -->
+        <mxCell id="e_dec_registry" value="KEEP (Vượt Baseline) → Lưu Model Registry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.88;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#16A34A;strokeWidth=2.4;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;horizontal=0;" edge="1" parent="1" source="DECISION" target="REGISTRY">
+          <mxGeometry x="0.05" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2073" y="316" />
+              <mxPoint x="2182" y="316" />
+              <mxPoint x="2182" y="979" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== EDGES: DEPLOYMENT & DATA FLYWHEEL ==================== -->
+        <mxCell id="e_reg_shadow" value="Nạp bản mới (.onnx / LoRA)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;strokeColor=#0D9488;strokeWidth=2.2;endArrow=classic;fontSize=10;fontStyle=1;fontColor=#0F766E;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="REGISTRY" target="SHADOW_GATE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1760" y="1118" />
+              <mxPoint x="1415" y="1118" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_shadow_prod" value="Đạt SLA →&lt;br&gt;Hot-Swap" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#0F766E;strokeWidth=2.5;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#0F766E;labelBackgroundColor=#F0FDFA;fontFamily=Segoe UI;" edge="1" parent="1" source="SHADOW_GATE" target="CASE01_PROD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Data Flywheel: Case-01 Prod -> Train/Val Store (Bottom outer rail y=1405 -> x=14 -> TRAIN_DATA) -->
+        <mxCell id="e_prod_flywheel" value="Data Flywheel: Log ca thi thực tế quay về làm dữ liệu train vòng sau" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.72;entryDx=0;entryDy=0;dashed=1;dashPattern=6 4;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;fontSize=11;fontStyle=1;fontColor=#166534;labelBackgroundColor=#FFFFFF;fontFamily=Segoe UI;" edge="1" parent="1" source="CASE01_PROD" target="TRAIN_DATA">
+          <mxGeometry x="-0.08" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1885" y="1405" />
+              <mxPoint x="14" y="1405" />
+              <mxPoint x="14" y="1015" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

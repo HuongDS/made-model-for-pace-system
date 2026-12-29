@@ -1,0 +1,600 @@
+{"text": "thầy lặp lại câu hỏi đi ạ nhé", "label": "REPEAT"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ ạ", "label": "CLARIFY"}
+{"text": "alo alo test mic một hai ba giúp em", "label": "OFF_TOPIC"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ nha", "label": "CLARIFY"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu nha", "label": "SKIP"}
+{"text": "im lặng cho bạn nói coi mấy đứa", "label": "OFF_TOPIC"}
+{"text": "bạn kia ngồi dịch vào trong chút đi giúp em", "label": "OFF_TOPIC"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ nhé", "label": "CLARIFY"}
+{"text": "theo em nhớ thì Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "cả nhóm thống nhất skip câu này ạ giúp em", "label": "SKIP"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ", "label": "CLARIFY"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu ạ", "label": "SKIP"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy nhé", "label": "CLARIFY"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ nha", "label": "CLARIFY"}
+{"text": "cái này là Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "tụi em xin pass câu này luôn ạ ạ", "label": "SKIP"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ nha", "label": "REPEAT"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ thầy ơi", "label": "REPEAT"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nhé", "label": "OFF_TOPIC"}
+{"text": "em bổ sung thêm ý bạn A là Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "cho nhóm em nghe lại câu này với nhé", "label": "REPEAT"}
+{"text": "tắt giùm cái quạt đi ồn quá thầy ơi", "label": "OFF_TOPIC"}
+{"text": "mày nói trước đi tao quên mất rồi", "label": "OFF_TOPIC"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với ạ", "label": "REPEAT"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ", "label": "CLARIFY"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ thầy ơi", "label": "REPEAT"}
+{"text": "skip câu này giúp nhóm em với ạ ạ", "label": "SKIP"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với thầy ơi", "label": "OFF_TOPIC"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ nha", "label": "SKIP"}
+{"text": "cái này là REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "tắt giùm cái quạt đi ồn quá", "label": "OFF_TOPIC"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ nhé", "label": "REPEAT"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em nhé", "label": "REPEAT"}
+{"text": "dạ em xin bỏ qua câu hỏi này", "label": "SKIP"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ ạ", "label": "SKIP"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ nhé", "label": "REPEAT"}
+{"text": "khoan đã để tao uống ngụm nước cái nha", "label": "OFF_TOPIC"}
+{"text": "theo em nhớ thì Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "theo nhóm em tìm hiểu HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "khoan đã để tao uống ngụm nước cái ạ", "label": "OFF_TOPIC"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ ạ", "label": "CLARIFY"}
+{"text": "dạ em xin trả lời, OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với", "label": "OFF_TOPIC"}
+{"text": "im lặng cho bạn nói coi mấy đứa", "label": "OFF_TOPIC"}
+{"text": "cái này là WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ nha", "label": "REPEAT"}
+{"text": "cả nhóm thống nhất skip câu này ạ ạ", "label": "SKIP"}
+{"text": "dạ Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề ạ", "label": "REPEAT"}
+{"text": "bạn kia ngồi dịch vào trong chút đi nha", "label": "OFF_TOPIC"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ thầy ơi", "label": "SKIP"}
+{"text": "dạ em xin trả lời, ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ thầy ơi", "label": "CLARIFY"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ ạ", "label": "CLARIFY"}
+{"text": "bạn kia ngồi dịch vào trong chút đi thầy ơi", "label": "OFF_TOPIC"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy nha", "label": "SKIP"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy nhé", "label": "CLARIFY"}
+{"text": "cái này là JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "theo nhóm em tìm hiểu Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "dạ theo em thì HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ", "label": "SKIP"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em thầy ơi", "label": "REPEAT"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với nha", "label": "OFF_TOPIC"}
+{"text": "theo em nhớ thì Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "thầy lặp lại câu hỏi đi ạ ạ", "label": "REPEAT"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với nha", "label": "REPEAT"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em", "label": "SKIP"}
+{"text": "tắt giùm cái quạt đi ồn quá giúp em", "label": "OFF_TOPIC"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ", "label": "SKIP"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ giúp em", "label": "CLARIFY"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ nhé", "label": "REPEAT"}
+{"text": "skip câu này giúp nhóm em với ạ giúp em", "label": "SKIP"}
+{"text": "im lặng cho bạn nói coi mấy đứa thầy ơi", "label": "OFF_TOPIC"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "im lặng cho bạn nói coi mấy đứa", "label": "OFF_TOPIC"}
+{"text": "tắt giùm cái quạt đi ồn quá nhé", "label": "OFF_TOPIC"}
+{"text": "à AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ thầy ơi", "label": "SKIP"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề nhé", "label": "REPEAT"}
+{"text": "Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này ạ", "label": "CLARIFY"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ ạ", "label": "CLARIFY"}
+{"text": "à REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "dạ Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "em nghe không rõ, thầy nói lại được không", "label": "REPEAT"}
+{"text": "Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ nhé", "label": "CLARIFY"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ thầy ơi", "label": "REPEAT"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa nha", "label": "OFF_TOPIC"}
+{"text": "skip câu này giúp nhóm em với ạ ạ", "label": "SKIP"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ giúp em", "label": "CLARIFY"}
+{"text": "ủa nãy điểm danh chưa ta nhé", "label": "OFF_TOPIC"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ nhé", "label": "CLARIFY"}
+{"text": "đợi xíu mạng hơi lag hay sao á ạ", "label": "OFF_TOPIC"}
+{"text": "cả nhóm thống nhất skip câu này ạ giúp em", "label": "SKIP"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ giúp em", "label": "CLARIFY"}
+{"text": "ủa nãy điểm danh chưa ta", "label": "OFF_TOPIC"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ", "label": "CLARIFY"}
+{"text": "em nghe không rõ, thầy nói lại được không nhé", "label": "REPEAT"}
+{"text": "theo nhóm em tìm hiểu Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "tắt giùm cái quạt đi ồn quá nhé", "label": "OFF_TOPIC"}
+{"text": "skip câu này giúp nhóm em với ạ nhé", "label": "SKIP"}
+{"text": "theo nhóm em tìm hiểu OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "dạ theo em thì Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "mày nói trước đi tao quên mất rồi thầy ơi", "label": "OFF_TOPIC"}
+{"text": "thầy nói lại đề bài một lần nữa được không", "label": "REPEAT"}
+{"text": "dạ theo em thì WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không", "label": "CLARIFY"}
+{"text": "em bổ sung thêm ý bạn A là Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ nhé", "label": "SKIP"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ", "label": "SKIP"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ giúp em", "label": "CLARIFY"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ", "label": "REPEAT"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ ạ", "label": "REPEAT"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ", "label": "SKIP"}
+{"text": "cái này là TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với giúp em", "label": "REPEAT"}
+{"text": "theo em nhớ thì ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ nha", "label": "REPEAT"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với nhé", "label": "REPEAT"}
+{"text": "dạ theo em thì AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ", "label": "CLARIFY"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ giúp em", "label": "REPEAT"}
+{"text": "dạ AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "dạ em xin trả lời, Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "em bổ sung thêm ý bạn A là Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ ạ", "label": "CLARIFY"}
+{"text": "mày nói trước đi tao quên mất rồi nha", "label": "OFF_TOPIC"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ nhé", "label": "REPEAT"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy ạ", "label": "CLARIFY"}
+{"text": "em bổ sung thêm ý bạn A là HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "em nghĩ là OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy thầy ơi", "label": "SKIP"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề", "label": "REPEAT"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ", "label": "CLARIFY"}
+{"text": "tụi em xin pass câu này luôn ạ nhé", "label": "SKIP"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy nhé", "label": "SKIP"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ thầy ơi", "label": "REPEAT"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ giúp em", "label": "CLARIFY"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ ạ", "label": "CLARIFY"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu nha", "label": "SKIP"}
+{"text": "dạ JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "theo em nhớ thì ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy ạ", "label": "CLARIFY"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi ạ", "label": "OFF_TOPIC"}
+{"text": "máy lạnh phòng này lạnh quá trời nha", "label": "OFF_TOPIC"}
+{"text": "bạn kia ngồi dịch vào trong chút đi thầy ơi", "label": "OFF_TOPIC"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với giúp em", "label": "REPEAT"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ nhé", "label": "REPEAT"}
+{"text": "theo em nhớ thì Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "cái này là REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "máy lạnh phòng này lạnh quá trời giúp em", "label": "OFF_TOPIC"}
+{"text": "ủa nãy điểm danh chưa ta nhé", "label": "OFF_TOPIC"}
+{"text": "ơ cái màn hình nó bị chớp kìa nha", "label": "OFF_TOPIC"}
+{"text": "tụi em xin pass câu này luôn ạ nha", "label": "SKIP"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ ạ", "label": "REPEAT"}
+{"text": "em nghĩ là Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "bạn kia ngồi dịch vào trong chút đi giúp em", "label": "OFF_TOPIC"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy thầy ơi", "label": "SKIP"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy giúp em", "label": "SKIP"}
+{"text": "cả nhóm thống nhất skip câu này ạ ạ", "label": "SKIP"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy thầy ơi", "label": "CLARIFY"}
+{"text": "em nghĩ là Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "em nghĩ là Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ thầy ơi", "label": "CLARIFY"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ thầy ơi", "label": "CLARIFY"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ thầy ơi", "label": "SKIP"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ", "label": "CLARIFY"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với nhé", "label": "REPEAT"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy giúp em", "label": "CLARIFY"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không ạ", "label": "CLARIFY"}
+{"text": "mày nói trước đi tao quên mất rồi ạ", "label": "OFF_TOPIC"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề", "label": "REPEAT"}
+{"text": "lặp lại đề giúp em với thầy ơi ạ", "label": "REPEAT"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ giúp em", "label": "SKIP"}
+{"text": "ơ cái màn hình nó bị chớp kìa nhé", "label": "OFF_TOPIC"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ nha", "label": "CLARIFY"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ", "label": "CLARIFY"}
+{"text": "khoan đã để tao uống ngụm nước cái thầy ơi", "label": "OFF_TOPIC"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ giúp em", "label": "CLARIFY"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với ạ", "label": "OFF_TOPIC"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy nha", "label": "CLARIFY"}
+{"text": "tụi em xin pass câu này luôn ạ giúp em", "label": "SKIP"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với nhé", "label": "REPEAT"}
+{"text": "dạ em xin bỏ qua câu hỏi này giúp em", "label": "SKIP"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em giúp em", "label": "REPEAT"}
+{"text": "cái ghế này kêu cót két quá giúp em", "label": "OFF_TOPIC"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ ạ", "label": "CLARIFY"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy nhé", "label": "CLARIFY"}
+{"text": "cái ghế này kêu cót két quá", "label": "OFF_TOPIC"}
+{"text": "dạ em xin trả lời, TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với thầy ơi", "label": "REPEAT"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ", "label": "CLARIFY"}
+{"text": "dạ em xin bỏ qua câu hỏi này nha", "label": "SKIP"}
+{"text": "Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "dạ em xin trả lời, Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "à HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với ạ", "label": "REPEAT"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ thầy ơi", "label": "CLARIFY"}
+{"text": "em nghe không rõ, thầy nói lại được không giúp em", "label": "REPEAT"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nha", "label": "OFF_TOPIC"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa ạ", "label": "OFF_TOPIC"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em giúp em", "label": "REPEAT"}
+{"text": "cái ghế này kêu cót két quá ạ", "label": "OFF_TOPIC"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em ạ", "label": "SKIP"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ thầy ơi", "label": "CLARIFY"}
+{"text": "em nghĩ là AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "em bổ sung thêm ý bạn A là OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ giúp em", "label": "SKIP"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em nha", "label": "SKIP"}
+{"text": "cái này là Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "thầy nói lại đề bài một lần nữa được không thầy ơi", "label": "REPEAT"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa thầy ơi", "label": "OFF_TOPIC"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ nhé", "label": "SKIP"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với giúp em", "label": "OFF_TOPIC"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ nhé", "label": "CLARIFY"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ giúp em", "label": "CLARIFY"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em", "label": "SKIP"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em ạ", "label": "SKIP"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ thầy ơi", "label": "REPEAT"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với nhé", "label": "REPEAT"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ ạ", "label": "SKIP"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ", "label": "CLARIFY"}
+{"text": "cho nhóm em nghe lại câu này với giúp em", "label": "REPEAT"}
+{"text": "dạ theo em thì Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ nhé", "label": "CLARIFY"}
+{"text": "cho nhóm em nghe lại câu này với", "label": "REPEAT"}
+{"text": "skip câu này giúp nhóm em với ạ thầy ơi", "label": "SKIP"}
+{"text": "HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "mày nói trước đi tao quên mất rồi thầy ơi", "label": "OFF_TOPIC"}
+{"text": "theo nhóm em tìm hiểu Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "em nghĩ là Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này nhé", "label": "CLARIFY"}
+{"text": "alo alo test mic một hai ba nhé", "label": "OFF_TOPIC"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ", "label": "REPEAT"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ thầy ơi", "label": "CLARIFY"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ thầy ơi", "label": "CLARIFY"}
+{"text": "REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "em nghĩ là JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ thầy ơi", "label": "CLARIFY"}
+{"text": "dạ Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ", "label": "CLARIFY"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ nhé", "label": "SKIP"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ giúp em", "label": "SKIP"}
+{"text": "em bổ sung thêm ý bạn A là JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "cả nhóm thống nhất skip câu này ạ", "label": "SKIP"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy nha", "label": "SKIP"}
+{"text": "em bổ sung thêm ý bạn A là Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ", "label": "SKIP"}
+{"text": "cho nhóm em nghe lại câu này với nhé", "label": "REPEAT"}
+{"text": "Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ nha", "label": "REPEAT"}
+{"text": "tụi em xin pass câu này luôn ạ nha", "label": "SKIP"}
+{"text": "dạ em xin trả lời, Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "em bổ sung thêm ý bạn A là Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy", "label": "SKIP"}
+{"text": "im lặng cho bạn nói coi mấy đứa ạ", "label": "OFF_TOPIC"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em giúp em", "label": "REPEAT"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ nha", "label": "REPEAT"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy nhé", "label": "SKIP"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ ạ", "label": "SKIP"}
+{"text": "em nghĩ là Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với ạ", "label": "REPEAT"}
+{"text": "cái này là JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ nhé", "label": "REPEAT"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ", "label": "SKIP"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ ạ", "label": "REPEAT"}
+{"text": "theo nhóm em tìm hiểu AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "à Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi giúp em", "label": "OFF_TOPIC"}
+{"text": "theo em nhớ thì Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "bạn kia ngồi dịch vào trong chút đi nhé", "label": "OFF_TOPIC"}
+{"text": "cho nhóm em nghe lại câu này với ạ", "label": "REPEAT"}
+{"text": "cái này là Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ ạ", "label": "SKIP"}
+{"text": "ơ cái màn hình nó bị chớp kìa nha", "label": "OFF_TOPIC"}
+{"text": "ơ cái màn hình nó bị chớp kìa thầy ơi", "label": "OFF_TOPIC"}
+{"text": "alo alo test mic một hai ba nha", "label": "OFF_TOPIC"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ", "label": "CLARIFY"}
+{"text": "ơ cái màn hình nó bị chớp kìa giúp em", "label": "OFF_TOPIC"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi giúp em", "label": "OFF_TOPIC"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy thầy ơi", "label": "CLARIFY"}
+{"text": "khoan đã để tao uống ngụm nước cái", "label": "OFF_TOPIC"}
+{"text": "cho nhóm em nghe lại câu này với nha", "label": "REPEAT"}
+{"text": "dạ em xin bỏ qua câu hỏi này giúp em", "label": "SKIP"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em giúp em", "label": "SKIP"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ nha", "label": "SKIP"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này giúp em", "label": "CLARIFY"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ", "label": "REPEAT"}
+{"text": "ủa nãy điểm danh chưa ta giúp em", "label": "OFF_TOPIC"}
+{"text": "máy lạnh phòng này lạnh quá trời", "label": "OFF_TOPIC"}
+{"text": "cái này là TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ ạ", "label": "REPEAT"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với ạ", "label": "OFF_TOPIC"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không", "label": "CLARIFY"}
+{"text": "dạ Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ giúp em", "label": "SKIP"}
+{"text": "Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "thầy nói lại đề bài một lần nữa được không ạ", "label": "REPEAT"}
+{"text": "theo nhóm em tìm hiểu AEC khử tiếng vọng loa bằng cách trừ tín hiệu echo reference khỏi micro", "label": "ANSWER"}
+{"text": "đợi xíu mạng hơi lag hay sao á giúp em", "label": "OFF_TOPIC"}
+{"text": "theo nhóm em tìm hiểu Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "ủa nãy điểm danh chưa ta nha", "label": "OFF_TOPIC"}
+{"text": "thầy lặp lại câu hỏi đi ạ giúp em", "label": "REPEAT"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy nhé", "label": "SKIP"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ thầy ơi", "label": "CLARIFY"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ ạ", "label": "CLARIFY"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này thầy ơi", "label": "CLARIFY"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ nhé", "label": "SKIP"}
+{"text": "theo nhóm em tìm hiểu Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ nhé", "label": "CLARIFY"}
+{"text": "à Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ", "label": "CLARIFY"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu thầy ơi", "label": "SKIP"}
+{"text": "em nghe không rõ, thầy nói lại được không", "label": "REPEAT"}
+{"text": "dạ em xin trả lời, Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "skip câu này giúp nhóm em với ạ ạ", "label": "SKIP"}
+{"text": "theo em nhớ thì Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề", "label": "REPEAT"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ", "label": "CLARIFY"}
+{"text": "dạ em xin bỏ qua câu hỏi này", "label": "SKIP"}
+{"text": "alo alo test mic một hai ba nhé", "label": "OFF_TOPIC"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi giúp em", "label": "OFF_TOPIC"}
+{"text": "đợi xíu mạng hơi lag hay sao á ạ", "label": "OFF_TOPIC"}
+{"text": "mày nói trước đi tao quên mất rồi nhé", "label": "OFF_TOPIC"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ giúp em", "label": "REPEAT"}
+{"text": "em nghe không rõ, thầy nói lại được không thầy ơi", "label": "REPEAT"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ thầy ơi", "label": "CLARIFY"}
+{"text": "im lặng cho bạn nói coi mấy đứa", "label": "OFF_TOPIC"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ", "label": "SKIP"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với giúp em", "label": "OFF_TOPIC"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ nhé", "label": "CLARIFY"}
+{"text": "đợi xíu mạng hơi lag hay sao á thầy ơi", "label": "OFF_TOPIC"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu nha", "label": "SKIP"}
+{"text": "lặp lại đề giúp em với thầy ơi nha", "label": "REPEAT"}
+{"text": "em nghĩ là Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ giúp em", "label": "REPEAT"}
+{"text": "theo em nhớ thì Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "em nghĩ là OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "thầy nói lại đề bài một lần nữa được không ạ", "label": "REPEAT"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy giúp em", "label": "CLARIFY"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ nhé", "label": "CLARIFY"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không thầy ơi", "label": "CLARIFY"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ nha", "label": "CLARIFY"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ nha", "label": "CLARIFY"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ", "label": "SKIP"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ", "label": "REPEAT"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với nhé", "label": "REPEAT"}
+{"text": "dạ theo em thì TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "theo nhóm em tìm hiểu Cache giảm tải cho database bằng cách lưu tạm kết quả hay truy vấn", "label": "ANSWER"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ ạ", "label": "CLARIFY"}
+{"text": "tắt giùm cái quạt đi ồn quá", "label": "OFF_TOPIC"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ ạ", "label": "CLARIFY"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa ạ", "label": "OFF_TOPIC"}
+{"text": "mày nói trước đi tao quên mất rồi ạ", "label": "OFF_TOPIC"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề giúp em", "label": "REPEAT"}
+{"text": "khoan đã để tao uống ngụm nước cái nhé", "label": "OFF_TOPIC"}
+{"text": "lặp lại đề giúp em với thầy ơi giúp em", "label": "REPEAT"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ giúp em", "label": "REPEAT"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi nha", "label": "OFF_TOPIC"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nha", "label": "OFF_TOPIC"}
+{"text": "đợi xíu mạng hơi lag hay sao á nhé", "label": "OFF_TOPIC"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ", "label": "REPEAT"}
+{"text": "cái ghế này kêu cót két quá nha", "label": "OFF_TOPIC"}
+{"text": "cái này là Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}
+{"text": "ủa nãy điểm danh chưa ta thầy ơi", "label": "OFF_TOPIC"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa nha", "label": "OFF_TOPIC"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ thầy ơi", "label": "SKIP"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ", "label": "CLARIFY"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ nha", "label": "CLARIFY"}
+{"text": "lặp lại đề giúp em với thầy ơi thầy ơi", "label": "REPEAT"}
+{"text": "máy lạnh phòng này lạnh quá trời giúp em", "label": "OFF_TOPIC"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ nhé", "label": "REPEAT"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay", "label": "OFF_TOPIC"}
+{"text": "à REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ nhé", "label": "REPEAT"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ", "label": "REPEAT"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em", "label": "REPEAT"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ", "label": "SKIP"}
+{"text": "tụi em xin pass câu này luôn ạ ạ", "label": "SKIP"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ", "label": "REPEAT"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ ạ", "label": "SKIP"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ thầy ơi", "label": "CLARIFY"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy giúp em", "label": "CLARIFY"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ thầy ơi", "label": "CLARIFY"}
+{"text": "cho em nghe lại câu hỏi vừa rồi với nha", "label": "REPEAT"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy thầy ơi", "label": "SKIP"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ nha", "label": "CLARIFY"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ thầy ơi", "label": "SKIP"}
+{"text": "cái này là Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "lặp lại đề giúp em với thầy ơi nha", "label": "REPEAT"}
+{"text": "dạ em xin bỏ qua câu hỏi này nha", "label": "SKIP"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy", "label": "SKIP"}
+{"text": "cho nhóm em nghe lại câu này với thầy ơi", "label": "REPEAT"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này", "label": "CLARIFY"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ nha", "label": "REPEAT"}
+{"text": "em nghe không rõ, thầy nói lại được không", "label": "REPEAT"}
+{"text": "cái này là Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này giúp em", "label": "CLARIFY"}
+{"text": "đợi xíu mạng hơi lag hay sao á nha", "label": "OFF_TOPIC"}
+{"text": "alo alo test mic một hai ba giúp em", "label": "OFF_TOPIC"}
+{"text": "thầy lặp lại câu hỏi đi ạ", "label": "REPEAT"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ ạ", "label": "CLARIFY"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ ạ", "label": "CLARIFY"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ thầy ơi", "label": "SKIP"}
+{"text": "thầy lặp lại câu hỏi đi ạ ạ", "label": "REPEAT"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi nhé", "label": "OFF_TOPIC"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa nhé", "label": "OFF_TOPIC"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ nhé", "label": "CLARIFY"}
+{"text": "lặp lại đề giúp em với thầy ơi", "label": "REPEAT"}
+{"text": "dạ WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ nha", "label": "SKIP"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ", "label": "CLARIFY"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy nha", "label": "SKIP"}
+{"text": "em nghĩ là WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ nha", "label": "SKIP"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ giúp em", "label": "CLARIFY"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy thầy ơi", "label": "CLARIFY"}
+{"text": "cái ghế này kêu cót két quá nhé", "label": "OFF_TOPIC"}
+{"text": "cả nhóm thống nhất skip câu này ạ nha", "label": "SKIP"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy nha", "label": "CLARIFY"}
+{"text": "em bổ sung thêm ý bạn A là HTTPS mã hóa dữ liệu truyền tải bằng TLS để chống nghe lén man in the middle", "label": "ANSWER"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa ạ", "label": "OFF_TOPIC"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ", "label": "CLARIFY"}
+{"text": "tắt giùm cái quạt đi ồn quá thầy ơi", "label": "OFF_TOPIC"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ giúp em", "label": "CLARIFY"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi nhé", "label": "OFF_TOPIC"}
+{"text": "em nghĩ là Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "dạ WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy nhé", "label": "SKIP"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề", "label": "REPEAT"}
+{"text": "lặp lại đề giúp em với thầy ơi giúp em", "label": "REPEAT"}
+{"text": "câu này cần giải thích chi tiết từng bước hay chỉ nêu ý chính thôi ạ giúp em", "label": "CLARIFY"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ thầy ơi", "label": "CLARIFY"}
+{"text": "cả nhóm thống nhất skip câu này ạ nha", "label": "SKIP"}
+{"text": "ủa nãy điểm danh chưa ta giúp em", "label": "OFF_TOPIC"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy giúp em", "label": "CLARIFY"}
+{"text": "em nghĩ là Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "thầy lặp lại câu hỏi đi ạ nhé", "label": "REPEAT"}
+{"text": "dạ theo em thì TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "tụi em xin pass câu này luôn ạ ạ", "label": "SKIP"}
+{"text": "cái ghế này kêu cót két quá giúp em", "label": "OFF_TOPIC"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ ạ", "label": "SKIP"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ nha", "label": "SKIP"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ", "label": "SKIP"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu", "label": "SKIP"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này giúp em", "label": "CLARIFY"}
+{"text": "dạ theo em thì Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "vừa nãy hơi ồn em chưa nghe kịp đề thầy ơi", "label": "REPEAT"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay giúp em", "label": "OFF_TOPIC"}
+{"text": "em nghe không rõ, thầy nói lại được không", "label": "REPEAT"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ", "label": "CLARIFY"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ thầy ơi", "label": "REPEAT"}
+{"text": "dạ Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "alo alo test mic một hai ba thầy ơi", "label": "OFF_TOPIC"}
+{"text": "dạ em xin trả lời, Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ nha", "label": "CLARIFY"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ giúp em", "label": "CLARIFY"}
+{"text": "à REST API dùng các phương thức HTTP như GET POST PUT DELETE theo tài nguyên", "label": "ANSWER"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em thầy ơi", "label": "REPEAT"}
+{"text": "theo em nhớ thì Async giúp xử lý các tác vụ nặng ở nền mà không chặn luồng chính", "label": "ANSWER"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không ạ", "label": "CLARIFY"}
+{"text": "theo em nhớ thì Load balancer phân phối request đều sang các server để tránh quá tải", "label": "ANSWER"}
+{"text": "khoan đã để tao uống ngụm nước cái giúp em", "label": "OFF_TOPIC"}
+{"text": "dạ ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với nha", "label": "REPEAT"}
+{"text": "cái này là Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "skip câu này giúp nhóm em với ạ giúp em", "label": "SKIP"}
+{"text": "alo alo test mic một hai ba giúp em", "label": "OFF_TOPIC"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không nhé", "label": "CLARIFY"}
+{"text": "máy lạnh phòng này lạnh quá trời giúp em", "label": "OFF_TOPIC"}
+{"text": "em nghĩ là Cosine Similarity đo góc giữa hai vector embedding để xem hai giọng có giống nhau không", "label": "ANSWER"}
+{"text": "cho em hỏi lại là thuật ngữ này đang xét trong mạng LAN hay WAN ạ nhé", "label": "CLARIFY"}
+{"text": "dạ theo em thì Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ ạ", "label": "REPEAT"}
+{"text": "dạ em xin trả lời, Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "phạm vi câu hỏi là nói về phía client hay server ạ nhé", "label": "CLARIFY"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ giúp em", "label": "SKIP"}
+{"text": "Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "alo alo test mic một hai ba giúp em", "label": "OFF_TOPIC"}
+{"text": "WebRTC dùng kết nối UDP peer to peer nên độ trễ âm thanh rất thấp", "label": "ANSWER"}
+{"text": "phần này nhóm em chưa làm tới, bỏ qua được không ạ", "label": "SKIP"}
+{"text": "thầy lặp lại câu hỏi đi ạ giúp em", "label": "REPEAT"}
+{"text": "em bị lỡ đoạn đầu câu hỏi, thầy nhắc lại ạ", "label": "REPEAT"}
+{"text": "bạn kia ngồi dịch vào trong chút đi giúp em", "label": "OFF_TOPIC"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ nha", "label": "SKIP"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ", "label": "REPEAT"}
+{"text": "ê kéo cái laptop qua đây tao nhìn với", "label": "OFF_TOPIC"}
+{"text": "máy lạnh phòng này lạnh quá trời nhé", "label": "OFF_TOPIC"}
+{"text": "im lặng cho bạn nói coi mấy đứa giúp em", "label": "OFF_TOPIC"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ nhé", "label": "REPEAT"}
+{"text": "đợi xíu mạng hơi lag hay sao á thầy ơi", "label": "OFF_TOPIC"}
+{"text": "đọc chậm lại câu hỏi giúp em được không ạ giúp em", "label": "REPEAT"}
+{"text": "em bổ sung thêm ý bạn A là OAuth2 tách biệt bước ủy quyền bằng Access Token và Refresh Token", "label": "ANSWER"}
+{"text": "mic hơi rè nên nhóm em không nghe kịp, nhắc lại đề giúp em nha", "label": "REPEAT"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ giúp em", "label": "REPEAT"}
+{"text": "câu hỏi vừa rồi là gì vậy thầy, em nghe chưa rõ nhé", "label": "REPEAT"}
+{"text": "Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "cái này là Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "im lặng cho bạn nói coi mấy đứa nha", "label": "OFF_TOPIC"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ nha", "label": "SKIP"}
+{"text": "cái này là Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "ơ cái màn hình nó bị chớp kìa nha", "label": "OFF_TOPIC"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ", "label": "CLARIFY"}
+{"text": "dạ em xin trả lời, ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "em nghĩ là Cross-Encoder chấm trực tiếp cặp câu hỏi và câu trả lời nên chính xác hơn", "label": "ANSWER"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ nhé", "label": "CLARIFY"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không thầy ơi", "label": "CLARIFY"}
+{"text": "thầy làm rõ giúp em từ khóa này trong đề được không nha", "label": "CLARIFY"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu giúp em", "label": "SKIP"}
+{"text": "dạ theo em thì Docker đóng gói ứng dụng cùng môi trường vào container để chạy đồng nhất", "label": "ANSWER"}
+{"text": "cho nhóm em nghe lại câu này với giúp em", "label": "REPEAT"}
+{"text": "chuyển sang câu mới đi thầy ơi, câu này tụi em chịu nha", "label": "SKIP"}
+{"text": "thầy nói lại đề bài một lần nữa được không ạ", "label": "REPEAT"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ", "label": "SKIP"}
+{"text": "mình chỉ cần nêu mô hình tổng quan hay đi sâu vào công thức ạ ạ", "label": "CLARIFY"}
+{"text": "mấy giờ rồi nhỉ sắp hết tiết chưa nhé", "label": "OFF_TOPIC"}
+{"text": "theo em nhớ thì Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "máy lạnh phòng này lạnh quá trời", "label": "OFF_TOPIC"}
+{"text": "skip câu này giúp nhóm em với ạ ạ", "label": "SKIP"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ ạ", "label": "CLARIFY"}
+{"text": "khoan đã để tao uống ngụm nước cái nhé", "label": "OFF_TOPIC"}
+{"text": "ơ cái màn hình nó bị chớp kìa ạ", "label": "OFF_TOPIC"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ ạ", "label": "REPEAT"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ giúp em", "label": "SKIP"}
+{"text": "nhóm em xin nhường qua câu tiếp theo ạ giúp em", "label": "SKIP"}
+{"text": "câu này có cần lấy ví dụ thực tế không thầy", "label": "CLARIFY"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "em nghĩ là Redis lưu dữ liệu trên RAM nên tốc độ đọc ghi nhanh hơn ổ cứng rất nhiều", "label": "ANSWER"}
+{"text": "cái ghế này kêu cót két quá nha", "label": "OFF_TOPIC"}
+{"text": "tụi em xin pass câu này luôn ạ nha", "label": "SKIP"}
+{"text": "cái này là JWT gồm 3 phần là Header Payload và Signature để xác thực stateless", "label": "ANSWER"}
+{"text": "em chịu câu này rồi, thầy hỏi câu khác đi ạ ạ", "label": "SKIP"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ ạ", "label": "SKIP"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ ạ", "label": "REPEAT"}
+{"text": "dạ em xin trả lời, TCP bắt tay 3 bước SYN SYN-ACK và ACK trước khi truyền dữ liệu", "label": "ANSWER"}
+{"text": "cả nhóm thống nhất skip câu này ạ nhé", "label": "SKIP"}
+{"text": "dạ em xin bỏ qua câu hỏi này nha", "label": "SKIP"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ giúp em", "label": "CLARIFY"}
+{"text": "dạ em xin bỏ qua câu hỏi này giúp em", "label": "SKIP"}
+{"text": "ủa nãy điểm danh chưa ta ạ", "label": "OFF_TOPIC"}
+{"text": "em bổ sung thêm ý bạn A là Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "thầy lặp lại câu hỏi đi ạ ạ", "label": "REPEAT"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với ạ", "label": "REPEAT"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy giúp em", "label": "SKIP"}
+{"text": "em nghe không rõ, thầy nói lại được không ạ", "label": "REPEAT"}
+{"text": "thầy nói lại đề bài một lần nữa được không nhé", "label": "REPEAT"}
+{"text": "nhắc lại câu hỏi giúp nhóm em với thầy ơi", "label": "REPEAT"}
+{"text": "em bổ sung thêm ý bạn A là ACID trong database đảm bảo tính nguyên tử nhất quán cô lập và bền vững", "label": "ANSWER"}
+{"text": "câu này có giới hạn thời gian trả lời không ạ ạ", "label": "CLARIFY"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ nha", "label": "CLARIFY"}
+{"text": "câu hỏi này mình trả lời theo đồ án của nhóm hay lý thuyết chung ạ", "label": "CLARIFY"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ", "label": "CLARIFY"}
+{"text": "ý đề bài là so sánh hiệu năng hay so sánh bảo mật ạ thầy ơi", "label": "CLARIFY"}
+{"text": "dạ em xin trả lời, Primary key định danh duy nhất mỗi dòng còn foreign key liên kết hai bảng", "label": "ANSWER"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "ý là chỉ cần phân tích ưu nhược điểm thôi đúng không thầy thầy ơi", "label": "CLARIFY"}
+{"text": "em chưa hiểu rõ vế thứ hai của câu hỏi lắm ạ nha", "label": "CLARIFY"}
+{"text": "khoan đã để tao uống ngụm nước cái", "label": "OFF_TOPIC"}
+{"text": "cái ghế này kêu cót két quá nha", "label": "OFF_TOPIC"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ thầy ơi", "label": "CLARIFY"}
+{"text": "thầy giải thích lại giúp em cụm từ này nghĩa là gì ạ", "label": "CLARIFY"}
+{"text": "cho em hỏi rõ hơn một chút về điều kiện của bài toán này thầy ơi", "label": "CLARIFY"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ ạ", "label": "SKIP"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nha", "label": "OFF_TOPIC"}
+{"text": "lặp lại đề giúp em với thầy ơi nhé", "label": "REPEAT"}
+{"text": "cho tụi em pass câu này sang câu kế tiếp nhé thầy ạ", "label": "SKIP"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nhé", "label": "OFF_TOPIC"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ ạ", "label": "SKIP"}
+{"text": "hôm nay thi xong đi ăn gì tụi bay nha", "label": "OFF_TOPIC"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em giúp em", "label": "SKIP"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ nhé", "label": "CLARIFY"}
+{"text": "máy lạnh phòng này lạnh quá trời thầy ơi", "label": "OFF_TOPIC"}
+{"text": "mày nói trước đi tao quên mất rồi thầy ơi", "label": "OFF_TOPIC"}
+{"text": "bạn kia ngồi dịch vào trong chút đi nhé", "label": "OFF_TOPIC"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ nha", "label": "REPEAT"}
+{"text": "phần này tụi em không nhớ rõ, qua câu khác đi thầy nha", "label": "SKIP"}
+{"text": "thầy nói lại đề bài một lần nữa được không thầy ơi", "label": "REPEAT"}
+{"text": "ý thầy là hỏi về phần kiến trúc hay phần code ạ thầy ơi", "label": "CLARIFY"}
+{"text": "ê mày chỉnh lại cái mic gần chút coi nha", "label": "OFF_TOPIC"}
+{"text": "Microservices chia hệ thống thành các service độc lập dễ scale từng phần", "label": "ANSWER"}
+{"text": "không ai trong nhóm nhớ phần này, cho qua câu sau ạ ạ", "label": "SKIP"}
+{"text": "đợi xíu mạng hơi lag hay sao á thầy ơi", "label": "OFF_TOPIC"}
+{"text": "thầy đọc lại câu hỏi giúp em với ạ ạ", "label": "REPEAT"}
+{"text": "thầy nhắc lại yêu cầu câu này đi ạ nhé", "label": "REPEAT"}
+{"text": "câu này nhóm em chưa chuẩn bị kỹ, cho nhóm em bỏ qua ạ nhé", "label": "SKIP"}
+{"text": "cái này là Indexing trong SQL dùng B-Tree giúp truy vấn nhanh hơn nhưng tốn bộ nhớ hơn", "label": "ANSWER"}
+{"text": "theo nhóm em tìm hiểu Deadlock xảy ra khi hai tiến trình giữ tài nguyên và chờ lẫn nhau", "label": "ANSWER"}
+{"text": "em nghe chưa rõ câu hỏi, đọc lại được không ạ nha", "label": "REPEAT"}
+{"text": "em muốn xác nhận lại là thầy đang hỏi bạn B hay hỏi cả nhóm ạ", "label": "CLARIFY"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ", "label": "SKIP"}
+{"text": "tắt giùm cái quạt đi ồn quá nha", "label": "OFF_TOPIC"}
+{"text": "nhóm em bí câu này rồi, thầy chuyển câu tiếp giúp em nhé", "label": "SKIP"}
+{"text": "thầy nói lại đề bài một lần nữa được không nha", "label": "REPEAT"}
+{"text": "ơ cái màn hình nó bị chớp kìa ạ", "label": "OFF_TOPIC"}
+{"text": "dạ câu này em không biết, xin bỏ qua ạ thầy ơi", "label": "SKIP"}
+{"text": "em xin phép skip câu này sang câu tiếp theo ạ ạ", "label": "SKIP"}
+{"text": "dạ Silero VAD giúp phát hiện đoạn có tiếng người nói và lọc bỏ khoảng lặng", "label": "ANSWER"}

@@ -1,0 +1,17 @@
+1. rubric_evaluator_model
+- Vị trí: Tầng 2 — Sub-Agent 1: Evaluator.
+- So khớp câu trả lời của từng student_id với từng tiêu chí Rubric (PASS / NOT_PASS) và trích đoạn proof.
+- Input: (question, rubric_criteria, student_segments).
+- Output: JSON {criteria_status, proof, student_id}.
+- Model gợi ý:
+	+ Bản nhẹ (CPU/GPU nhỏ): Cross-Encoder (BGE-M3 / mDeBERTa-v3) chấm từng tiêu chí.
+	+ Bản mạnh hơn (GPU): Fine-tune SLM Qwen2.5-1.5B hoặc 3B (LoRA) từ dữ liệu Teacher LLM.
+- Metric trong Harness: % đồng thuận với Teacher/Giảng viên, JSON Valid Rate, Proof Match.
+
+2. examiner_followup_model
+- Vị trí: Tầng 2 — Sub-Agent 2: Examiner — Tùy chọn nếu muốn tự host.
+- Sinh câu hỏi xoáy (remediate), mời bổ sung (open_supplement), hoặc mở rộng (extend) không lộ đáp án.
+- Input: (mode, missing_points, target_student, last_turn).
+- Output: follow_up_question.
+- Model gợi ý: Fine-tune SLM Qwen2.5-3B hoặc 7B (LoRA) theo dữ liệu mẫu Teacher.
+- Metric trong Harness: Answer Leakage Rate (tỷ lệ lộ đáp án = bắt buộc 0%), Relevance Score (LLM-as-a-Judge), TTFT Latency.

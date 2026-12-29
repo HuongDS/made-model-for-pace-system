@@ -1,0 +1,24 @@
+1. router_intent_model
+- Vị trí: Tầng 2 - nhóm Turn & Floor Router.
+- Phân loại ý định câu nói của sinh viên (ANSWER, REPEAT, CLARIFY, SKIP, OFF_TOPIC).
+- Input: dạng text của câu trả lời của sinh viên.
+- Output: {intent, confidence}.
+- Model gợi ý: TF-IDF + LightGBM / Linear hoặc PhoBERT-small / XLM-R-small (ONNX).
+- Metric trong Harness: Macro-F1, Accuracy, Latency (ms).
+
+2. semantic_eot_model 
+- Vị trí: Tầng 1 — Semantic End-of-Turn
+- Dự đoán SV đã dứt lời hoàn toàn hay mới đang ngừng ngập ngừng suy nghĩ.
+- Input: [vài từ cuối câu, thời gian im lặng (ms), độ dài câu, tốc độ nói].
+- Output: {is_eot: 0/1, prob}.
+- Model gợi ý: LightGBM / MLP (nhẹ nhất) hoặc Tiny Transformer / PhoBERT-small (ONNX).
+- Metric trong Harness: False Interruption Rate (tỷ lệ cắt ngang nhầm), EOT Delay (ms), F1.
+
+  
+3. overlap_conf_calibrato
+- Vị trí: Tầng 1 — Sliding-Window Speaker ID → EOT.
+- Dự đoán chính xác cờ OVERLAP (2 bạn nói đè nhau) và LOW_CONF (nghi nhận nhầm người) dựa trên đặc trưng âm học & vector từ CAM++.
+- Input: [cos_sim_top1, top1_top2_margin, audio_energy, pitch_variance, window_duration].
+- Output: {flag: OK / OVERLAP / LOW_CONF, prob}.
+- Model gợi ý: LightGBM hoặc Logistic Regression / MLP (Scikit-learn → ONNX).
+- Metric trong Harness: Precision / Recall cho nhãn OVERLAP và LOW_CONF, ECE (độ hiệu chuẩn xác suất).

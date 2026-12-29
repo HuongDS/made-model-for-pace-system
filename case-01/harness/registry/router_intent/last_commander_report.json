@@ -1,0 +1,34 @@
+{
+  "run_id": "v20261229_071425",
+  "decision": {
+    "decision": "KEEP",
+    "reason": "Vượt baseline (0.6638 -> 0.9667); SLA=PASS",
+    "sla_passed": true,
+    "improved_over_baseline": true,
+    "baseline_score": 0.6638,
+    "candidate_score": 0.9667,
+    "registry_version": "v20261229_071425"
+  },
+  "val_metrics": {
+    "task_name": "router_intent",
+    "split": "val",
+    "primary_metric_name": "macro_f1",
+    "primary_metric_value": 1.0,
+    "metrics": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0
+    },
+    "p95_latency_ms": 0.037,
+    "num_samples": 150,
+    "val_error_samples": []
+  },
+  "golden_test_summary": {
+    "primary_metric": "macro_f1",
+    "score": 0.9667,
+    "p95_latency_ms": 0.099,
+    "metrics": {
+      "macro_f1": 0.9667,
+      "accuracy": 0.9667
+    }
+  }
+}
