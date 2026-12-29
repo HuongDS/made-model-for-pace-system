@@ -1,9 +1,17 @@
-"""Worker 1: router_intent_model (TF-IDF + LogisticRegression -> ONNX CPU)."""
+"""Worker 1: router_intent_model — supports multiple ML families exported to ONNX CPU.
+
+Supported `model.type` values (Commander can switch freely via YAML):
+  - tfidf_nb      : Multinomial Naive Bayes (fast classic NLP baseline)
+  - tfidf_sgd     : Stochastic Gradient Descent (log_loss linear classifier)
+  - tfidf_logreg  : Logistic Regression (L2 regularized linear classifier)
+  - tfidf_mlp     : Small Multi-Layer Perceptron Neural Net on TF-IDF
+"""
 
 from __future__ import annotations
 
 import json
 import time
+import warnings
 from pathlib import Path
 from typing import Any
 
@@ -11,13 +19,18 @@ import numpy as np
 from skl2onnx import convert_sklearn
 from skl2onnx.common.data_types import StringTensorType
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import LogisticRegression
+from sklearn.linear_model import LogisticRegression, SGDClassifier
 from sklearn.metrics import accuracy_score, f1_score
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 
 from core.contract import BaseTask
 from core.schema import EvalMetrics
 from tasks.router_intent.adapter import RouterIntentAdapter, normalize_text
+
+warnings.filterwarnings("ignore", category=FutureWarning)
+warnings.filterwarnings("ignore", category=UserWarning)
 
 
 def _load_jsonl(path: Path) -> tuple[list[str], list[str]]:
@@ -31,6 +44,37 @@ def _load_jsonl(path: Path) -> tuple[list[str], list[str]]:
             texts.append(normalize_text(row["text"]))
             labels.append(row["label"])
     return texts, labels
+
+
+def _build_classifier(mcfg: dict[str, Any]) -> Any:
+    mtype = mcfg.get("type", "tfidf_logreg")
+    if mtype == "tfidf_nb":
+        return MultinomialNB(alpha=float(mcfg.get("alpha", 1.0)))
+    if mtype == "tfidf_sgd":
+        return SGDClassifier(
+            loss="log_loss",
+            alpha=float(mcfg.get("alpha", 1e-4)),
+            max_iter=int(mcfg.get("max_iter", 1000)),
+            class_weight=mcfg.get("class_weight", "balanced"),
+            random_state=42,
+        )
+    if mtype == "tfidf_mlp":
+        hidden = int(mcfg.get("hidden_units", 64))
+        return MLPClassifier(
+            hidden_layer_sizes=(hidden,),
+            alpha=float(mcfg.get("alpha", 1e-3)),
+            max_iter=int(mcfg.get("max_iter", 300)),
+            early_stopping=False,
+            random_state=42,
+        )
+    if mtype == "tfidf_logreg":
+        return LogisticRegression(
+            C=float(mcfg.get("C", 3.0)),
+            class_weight=mcfg.get("class_weight", "balanced"),
+            max_iter=int(mcfg.get("max_iter", 1000)),
+            random_state=42,
+        )
+    raise ValueError(f"Unsupported model.type: {mtype}")
 
 
 class RouterIntentTask(BaseTask):
@@ -63,15 +107,7 @@ class RouterIntentTask(BaseTask):
                         sublinear_tf=bool(mcfg.get("sublinear_tf", True)),
                     ),
                 ),
-                (
-                    "clf",
-                    LogisticRegression(
-                        C=float(mcfg.get("C", 3.0)),
-                        class_weight=mcfg.get("class_weight", "balanced"),
-                        max_iter=int(mcfg.get("max_iter", 1000)),
-                        random_state=42,
-                    ),
-                ),
+                ("clf", _build_classifier(mcfg)),
             ]
         )
         pipeline.fit(x_train, y_train)
@@ -106,7 +142,6 @@ class RouterIntentTask(BaseTask):
         x_eval, y_true = datasets[split]
         adapter = RouterIntentAdapter(onnx_path)
 
-        # Warm-up 5 runs for accurate p95 latency measurement
         for sample in x_eval[:5]:
             adapter.predict(sample)
 

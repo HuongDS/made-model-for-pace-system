@@ -1,34 +1,65 @@
 {
-  "run_id": "v20261229_071425",
+  "run_id": "v20261229_082932",
   "decision": {
     "decision": "KEEP",
-    "reason": "Vượt baseline (0.6638 -> 0.9667); SLA=PASS",
+    "reason": "Vượt baseline (0.9241 -> 0.9296); SLA=PASS",
     "sla_passed": true,
     "improved_over_baseline": true,
-    "baseline_score": 0.6638,
-    "candidate_score": 0.9667,
-    "registry_version": "v20261229_071425"
+    "baseline_score": 0.9241,
+    "candidate_score": 0.9296,
+    "registry_version": "v20261229_082932"
   },
   "val_metrics": {
     "task_name": "router_intent",
     "split": "val",
     "primary_metric_name": "macro_f1",
-    "primary_metric_value": 1.0,
+    "primary_metric_value": 0.9715,
     "metrics": {
-      "macro_f1": 1.0,
-      "accuracy": 1.0
+      "macro_f1": 0.9715,
+      "accuracy": 0.9714
     },
-    "p95_latency_ms": 0.037,
-    "num_samples": 150,
-    "val_error_samples": []
+    "p95_latency_ms": 0.038,
+    "num_samples": 175,
+    "val_error_samples": [
+      {
+        "text": "nhac lai cau vua roi giup nhom em",
+        "true_label": "REPEAT",
+        "pred_label": "SKIP",
+        "confidence": 0.3614
+      },
+      {
+        "text": "chuyen sang cau tiep theo giup em",
+        "true_label": "SKIP",
+        "pred_label": "ANSWER",
+        "confidence": 0.4792
+      },
+      {
+        "text": "thay giai thich ro hon ve sau giup em",
+        "true_label": "CLARIFY",
+        "pred_label": "ANSWER",
+        "confidence": 0.284
+      },
+      {
+        "text": "doc lai cau hoi di thay oi",
+        "true_label": "REPEAT",
+        "pred_label": "ANSWER",
+        "confidence": 0.3589
+      },
+      {
+        "text": "cau nay co can lay vi du khong thay",
+        "true_label": "CLARIFY",
+        "pred_label": "OFF_TOPIC",
+        "confidence": 0.3809
+      }
+    ]
   },
   "golden_test_summary": {
     "primary_metric": "macro_f1",
-    "score": 0.9667,
-    "p95_latency_ms": 0.099,
+    "score": 0.9296,
+    "p95_latency_ms": 0.038,
     "metrics": {
-      "macro_f1": 0.9667,
-      "accuracy": 0.9667
+      "macro_f1": 0.9296,
+      "accuracy": 0.9294
     }
   }
 }

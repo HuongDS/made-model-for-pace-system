@@ -329,23 +329,76 @@ def main() -> None:
     )
     RNG.shuffle(train_rows)
 
-    # Val: 30 samples per class = 150 samples (used for Commander error analysis)
+    # Val: 30 samples per class + 25 harder unseen/noisy STT cases = 175 samples
+    val_hard = [
+        {"text": "em nghe bi re qua thay nhac lai de giup em", "label": "REPEAT"},
+        {"text": "doc lai cau hoi di thay oi", "label": "REPEAT"},
+        {"text": "cho em nghe lai de duoc khong", "label": "REPEAT"},
+        {"text": "loa bi ngat tieng em chua nghe kip", "label": "REPEAT"},
+        {"text": "nhac lai cau vua roi giup nhom em", "label": "REPEAT"},
+        {"text": "y thay la hoi phan kien truc hay code", "label": "CLARIFY"},
+        {"text": "cau nay co can lay vi du khong thay", "label": "CLARIFY"},
+        {"text": "thay giai thich ro hon ve sau giup em", "label": "CLARIFY"},
+        {"text": "cau nay hoi rieng em hay ca nhom vay", "label": "CLARIFY"},
+        {"text": "pham vi cau hoi la client hay server a", "label": "CLARIFY"},
+        {"text": "cau nay nhom em xin bo qua a", "label": "SKIP"},
+        {"text": "skip cau nay sang cau khac di thay", "label": "SKIP"},
+        {"text": "tui em bi cau nay roi cho qua nhe", "label": "SKIP"},
+        {"text": "em khong nho phan nay xin pass a", "label": "SKIP"},
+        {"text": "chuyen sang cau tiep theo giup em", "label": "SKIP"},
+        {"text": "e may chinh lai cai mic gan chut coi", "label": "OFF_TOPIC"},
+        {"text": "khoan uong ngum nuoc da kho co qua", "label": "OFF_TOPIC"},
+        {"text": "phong nay lanh qua tat bot quat di", "label": "OFF_TOPIC"},
+        {"text": "alo test mic mot hai ba", "label": "OFF_TOPIC"},
+        {"text": "im lang cho ban noi coi may dua", "label": "OFF_TOPIC"},
+        {"text": "theo em jwt gom header payload va signature", "label": "ANSWER"},
+        {"text": "redis luu tren ram nen doc ghi rat nhanh", "label": "ANSWER"},
+        {"text": "webrtc dung udp nen do tre am thanh thap", "label": "ANSWER"},
+        {"text": "tcp bat tay 3 buoc syn syn ack va ack", "label": "ANSWER"},
+        {"text": "docker dong goi ung dung vao container", "label": "ANSWER"},
+    ]
+
     val_rows = (
         _augment(TECH_TOPICS, 30, "ANSWER")
         + _augment(REPEAT_TRAIN, 30, "REPEAT")
         + _augment(CLARIFY_TRAIN, 30, "CLARIFY")
         + _augment(SKIP_TRAIN, 30, "SKIP")
         + _augment(OFF_TOPIC_TRAIN, 30, "OFF_TOPIC")
+        + val_hard
     )
     RNG.shuffle(val_rows)
 
-    # Locked Golden Test: 30 completely distinct unseen sentences per class = 150 samples
+    # Locked Golden Test: 30 unseen sentences/class + 20 harder noisy STT cases = 170 samples
+    golden_hard = [
+        {"text": "thay doc lai giup em voi a", "label": "REPEAT"},
+        {"text": "em khong nghe ro de bai lam", "label": "REPEAT"},
+        {"text": "phat lai cau hoi giup tui em", "label": "REPEAT"},
+        {"text": "vua on qua em lo mat cau hoi", "label": "REPEAT"},
+        {"text": "cau nay tra loi theo slide hay ngoai cung duoc", "label": "CLARIFY"},
+        {"text": "y thay la so sanh bao mat hay toc do", "label": "CLARIFY"},
+        {"text": "cho em hoi lai pham vi cau nay", "label": "CLARIFY"},
+        {"text": "co bat buoc neu cong thuc khong thay", "label": "CLARIFY"},
+        {"text": "nhom em xin skip cau nay luon", "label": "SKIP"},
+        {"text": "bo qua cau nay sang cau sau di thay", "label": "SKIP"},
+        {"text": "em chiu cau nay roi cho qua a", "label": "SKIP"},
+        {"text": "xin pass cau hoi hien tai", "label": "SKIP"},
+        {"text": "e keo cai laptop qua day coi", "label": "OFF_TOPIC"},
+        {"text": "cam sac vo di sap het pin roi", "label": "OFF_TOPIC"},
+        {"text": "dung rung chan nua may oi", "label": "OFF_TOPIC"},
+        {"text": "ngoai hanh lang on qua dong cua lai di", "label": "OFF_TOPIC"},
+        {"text": "em tra loi la https ma hoa bang tls", "label": "ANSWER"},
+        {"text": "bo sung them la cache giam tai cho database", "label": "ANSWER"},
+        {"text": "deadlock xay ra khi hai tien trinh cho nhau", "label": "ANSWER"},
+        {"text": "acid dam bao tinh nguyen tu va ben vung", "label": "ANSWER"},
+    ]
+
     golden_rows = (
         [{"text": t, "label": "ANSWER"} for t in GOLDEN_ANSWER]
         + [{"text": t, "label": "REPEAT"} for t in GOLDEN_REPEAT]
         + [{"text": t, "label": "CLARIFY"} for t in GOLDEN_CLARIFY]
         + [{"text": t, "label": "SKIP"} for t in GOLDEN_SKIP]
         + [{"text": t, "label": "OFF_TOPIC"} for t in GOLDEN_OFF_TOPIC]
+        + golden_hard
     )
     RNG.shuffle(golden_rows)
 

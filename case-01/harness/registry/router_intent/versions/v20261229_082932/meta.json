@@ -1,5 +1,5 @@
 {
-  "version": "v20261229_071425",
+  "version": "v20261229_082932",
   "task_name": "router_intent",
   "sla_passed": true,
   "config": {
@@ -8,10 +8,10 @@
     "model": {
       "type": "tfidf_logreg",
       "ngram_min": 1,
-      "ngram_max": 2,
-      "max_features": 3000,
+      "ngram_max": 3,
+      "max_features": 5000,
       "sublinear_tf": true,
-      "C": 3.0,
+      "C": 8.0,
       "class_weight": "balanced",
       "max_iter": 1000
     },
@@ -24,25 +24,25 @@
     "task_name": "router_intent",
     "split": "golden_test",
     "primary_metric_name": "macro_f1",
-    "primary_metric_value": 0.9667,
+    "primary_metric_value": 0.9296,
     "metrics": {
-      "macro_f1": 0.9667,
-      "accuracy": 0.9667
+      "macro_f1": 0.9296,
+      "accuracy": 0.9294
     },
-    "p95_latency_ms": 0.099,
-    "num_samples": 150,
+    "p95_latency_ms": 0.038,
+    "num_samples": 170,
     "val_error_samples": []
   },
   "val": {
     "task_name": "router_intent",
     "split": "val",
     "primary_metric_name": "macro_f1",
-    "primary_metric_value": 1.0,
+    "primary_metric_value": 0.9715,
     "metrics": {
-      "macro_f1": 1.0,
-      "accuracy": 1.0
+      "macro_f1": 0.9715,
+      "accuracy": 0.9714
     },
-    "p95_latency_ms": 0.037,
-    "num_samples": 150
+    "p95_latency_ms": 0.038,
+    "num_samples": 175
   }
 }
