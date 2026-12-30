@@ -1,0 +1,182 @@
+{
+  "model_type": "lightgbm",
+  "feature_names": [
+    "sim_owner",
+    "max_sim_peer",
+    "second_sim_peer",
+    "margin_owner_peer",
+    "sim_peer_gap",
+    "enroll_sim_owner_peer",
+    "self_rms_db",
+    "self_noise_floor_db",
+    "self_snr_db",
+    "speech_activity_ratio",
+    "zero_crossing_rate",
+    "max_peer_rms_db",
+    "energy_ratio_self_peer_db",
+    "peer_vad_active_count",
+    "matched_peer_rms_db"
+  ],
+  "labels": [
+    "OWNER_OK",
+    "PEER_BLEED",
+    "UNKNOWN_VOICE",
+    "NOISE_UNCERTAIN"
+  ],
+  "val": {
+    "macro_f1": 0.9615,
+    "unknown_recall": 0.9518,
+    "bleed_recall": 0.9957,
+    "bleed_as_unknown_rate": 0.0022,
+    "latency_p50_ms": 0.115,
+    "latency_p95_ms": 0.165,
+    "confusion_matrix": [
+      [
+        550,
+        3,
+        44,
+        0
+      ],
+      [
+        1,
+        462,
+        1,
+        0
+      ],
+      [
+        9,
+        5,
+        296,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        228
+      ]
+    ],
+    "classification_report": {
+      "OWNER_OK": {
+        "precision": 0.9821428571428571,
+        "recall": 0.9212730318257957,
+        "f1-score": 0.9507346585998271,
+        "support": 597.0
+      },
+      "PEER_BLEED": {
+        "precision": 0.9829787234042553,
+        "recall": 0.9956896551724138,
+        "f1-score": 0.9892933618843683,
+        "support": 464.0
+      },
+      "UNKNOWN_VOICE": {
+        "precision": 0.8680351906158358,
+        "recall": 0.9517684887459807,
+        "f1-score": 0.9079754601226994,
+        "support": 311.0
+      },
+      "NOISE_UNCERTAIN": {
+        "precision": 0.9956331877729258,
+        "recall": 1.0,
+        "f1-score": 0.9978118161925602,
+        "support": 228.0
+      },
+      "accuracy": 0.96,
+      "macro avg": {
+        "precision": 0.9571974897339686,
+        "recall": 0.9671827939360476,
+        "f1-score": 0.9614538241998638,
+        "support": 1600.0
+      },
+      "weighted avg": {
+        "precision": 0.9621279527922576,
+        "recall": 0.96,
+        "f1-score": 0.9603138583053169,
+        "support": 1600.0
+      }
+    }
+  },
+  "test": {
+    "macro_f1": 0.9809,
+    "unknown_recall": 0.9676,
+    "bleed_recall": 0.9979,
+    "bleed_as_unknown_rate": 0.0021,
+    "latency_p50_ms": 0.102,
+    "latency_p95_ms": 0.144,
+    "confusion_matrix": [
+      [
+        544,
+        2,
+        17,
+        0
+      ],
+      [
+        0,
+        472,
+        1,
+        0
+      ],
+      [
+        8,
+        3,
+        328,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        224
+      ]
+    ],
+    "classification_report": {
+      "OWNER_OK": {
+        "precision": 0.9855072463768116,
+        "recall": 0.9662522202486679,
+        "f1-score": 0.9757847533632287,
+        "support": 563.0
+      },
+      "PEER_BLEED": {
+        "precision": 0.989517819706499,
+        "recall": 0.9978858350951374,
+        "f1-score": 0.9936842105263158,
+        "support": 473.0
+      },
+      "UNKNOWN_VOICE": {
+        "precision": 0.9452449567723343,
+        "recall": 0.967551622418879,
+        "f1-score": 0.956268221574344,
+        "support": 339.0
+      },
+      "NOISE_UNCERTAIN": {
+        "precision": 1.0,
+        "recall": 0.9955555555555555,
+        "f1-score": 0.9977728285077951,
+        "support": 225.0
+      },
+      "accuracy": 0.98,
+      "macro avg": {
+        "precision": 0.9800675057139112,
+        "recall": 0.9818113083295599,
+        "f1-score": 0.9808775034929209,
+        "support": 1600.0
+      },
+      "weighted avg": {
+        "precision": 0.9802003429857128,
+        "recall": 0.98,
+        "f1-score": 0.980033288281501,
+        "support": 1600.0
+      }
+    }
+  },
+  "sla": {
+    "passed_all": true,
+    "checks": {
+      "macro_f1": true,
+      "unknown_recall": true,
+      "bleed_recall": true,
+      "bleed_as_unknown_rate": true,
+      "p95_latency_ms": true
+    }
+  }
+}

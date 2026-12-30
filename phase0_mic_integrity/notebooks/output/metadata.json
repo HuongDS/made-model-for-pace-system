@@ -1,0 +1,29 @@
+{
+  "model_file": "mic_integrity.onnx",
+  "feature_names": [
+    "sim_owner",
+    "max_sim_peer",
+    "second_sim_peer",
+    "margin_owner_peer",
+    "sim_peer_gap",
+    "enroll_sim_owner_peer",
+    "self_rms_db",
+    "self_noise_floor_db",
+    "self_snr_db",
+    "speech_activity_ratio",
+    "zero_crossing_rate",
+    "max_peer_rms_db",
+    "energy_ratio_self_peer_db",
+    "peer_vad_active_count",
+    "matched_peer_rms_db"
+  ],
+  "id_to_label": {
+    "0": "OWNER_OK",
+    "1": "PEER_BLEED",
+    "2": "UNKNOWN_VOICE",
+    "3": "NOISE_UNCERTAIN"
+  },
+  "sample_rate": 16000,
+  "window_sec": 1.5,
+  "speaker_embedding_repo": "onnx-community/wespeaker-voxceleb-resnet34-LM"
+}
