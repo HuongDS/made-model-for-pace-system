@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 0 & Mic Integrity — Realtime Test</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9;
+      --muted: #94a3b8; --green: #22c55e; --amber: #f59e0b; --red: #ef4444; --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    h1 { margin: 0 0 6px; font-size: 20px; }
+    h2 { margin: 0 0 12px; font-size: 16px; color: var(--blue); }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, button {
+      padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: #0b1220; color: var(--text); font-size: 14px;
+    }
+    button { cursor: pointer; font-weight: 600; transition: 0.15s; }
+    button.primary { background: #0284c7; border-color: #0284c7; }
+    button.success { background: #16a34a; border-color: #16a34a; }
+    button.warn { background: #d97706; border-color: #d97706; }
+    button.danger { background: #dc2626; border-color: #dc2626; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .b-ok { background: rgba(34,197,94,0.2); color: var(--green); }
+    .b-bleed { background: rgba(245,158,11,0.2); color: var(--amber); }
+    .b-unk { background: rgba(239,68,68,0.25); color: #fca5a5; }
+    .b-noise { background: rgba(148,163,184,0.2); color: var(--muted); }
+    .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .student-box {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    }
+    .meter-wrap { height: 8px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+    .meter-bar { height: 100%; background: var(--blue); width: 0%; transition: width 0.15s; }
+    .alert-banner {
+      padding: 12px 14px; border-radius: 10px; font-weight: 600; display: none; margin-bottom: 10px;
+    }
+    .alert-bleed { background: rgba(245,158,11,0.2); border: 1px solid var(--amber); color: #fde68a; }
+    .alert-unk { background: rgba(239,68,68,0.22); border: 1px solid var(--red); color: #fecaca; }
+    .alert-info { background: rgba(56,189,248,0.18); border: 1px solid var(--blue); color: #bae6fd; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .mono { font-family: ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Phase 0 & Mic Integrity — Realtime Multi-Machine Test (Model v2)</h1>
+    <p class="sub">Mỗi sinh viên mở link này trên 1 máy riêng (cùng Room ID), đăng ký giọng Pha 0 rồi bật giám sát xuyên suốt buổi thi.</p>
+  </div>
+
+  <!-- Step 0: Join Room -->
+  <div class="card">
+    <h2>1. Tham gia phòng thi & Bật Micro</h2>
+    <div class="row">
+      <label>Room ID: <input id="roomId" value="phong-thi-1" style="width:130px" /></label>
+      <label>Mã SV: <input id="studentId" value="SV_A" style="width:110px" /></label>
+      <label style="font-size:13px; color:var(--muted)">
+        <input type="checkbox" id="disableAgc" checked /> Tắt AGC (khuyên dùng)
+      </label>
+      <button id="btnJoin" class="primary">Kết nối & Mở Mic</button>
+      <button id="btnLeave" class="danger" disabled>Ngắt kết nối</button>
+      <span id="connStatus" class="badge b-noise">Chưa kết nối</span>
+    </div>
+  </div>
+
+  <!-- Step 1: Phase 0 -->
+  <div class="card">
+    <h2>2. Pha 0: Đo nhiễu nền & Đăng ký giọng nói</h2>
+    <div id="phase0Banner" class="alert-banner alert-info"></div>
+    <div class="row" style="margin-bottom: 12px;">
+      <button id="btnNoise" class="warn" disabled>Bước 1: Đo nhiễu nền (3s im lặng)</button>
+      <button id="btnEnroll" class="primary" disabled>Bước 2: Đăng ký giọng nói (6s đọc mẫu)</button>
+      <button id="btnMonitor" class="success" disabled>Bước 3: Bắt đầu giám sát Realtime</button>
+      <label style="font-size:13px; color:var(--muted)">
+        <input type="checkbox" id="useDebounce" checked /> Debounce 2 cửa sổ liên tiếp (Production)
+      </label>
+    </div>
+    <div id="roster" class="roster-grid"></div>
+  </div>
+
+  <!-- Step 2: Live Alerts & Logs -->
+  <div class="card">
+    <h2>3. Giám sát Realtime (Cửa sổ 1.5s — cập nhật mỗi 1.0s)</h2>
+    <div id="liveBanner" class="alert-banner"></div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Giờ</th>
+            <th>SV</th>
+            <th>Nhãn</th>
+            <th>Conf</th>
+            <th>SimOwn</th>
+            <th>SimPeer</th>
+            <th>SelfdB</th>
+            <th>PeerdB</th>
+            <th>CPU</th>
+            <th>Cảnh báo</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+let ws = null;
+let audioCtx = null;
+let mediaStream = null;
+let processor = null;
+let monitoring = false;
+
+const $ = (id) => document.getElementById(id);
+
+function downsampleTo16k(float32Array, inputSampleRate) {
+  if (inputSampleRate === 16000) return float32Array;
+  const ratio = inputSampleRate / 16000;
+  const newLen = Math.round(float32Array.length / ratio);
+  const result = new Float32Array(newLen);
+  for (let i = 0; i < newLen; i++) {
+    const start = Math.floor(i * ratio);
+    const end = Math.min(Math.floor((i + 1) * ratio), float32Array.length);
+    let sum = 0, count = 0;
+    for (let j = start; j < end; j++) { sum += float32Array[j]; count++; }
+    result[i] = count > 0 ? sum / count : 0;
+  }
+  return result;
+}
+
+function showBanner(el, cls, text) {
+  el.className = "alert-banner " + cls;
+  el.textContent = text;
+  el.style.display = "block";
+}
+
+function labelBadge(label) {
+  if (label === "OWNER_OK") return '<span class="badge b-ok">OWNER_OK</span>';
+  if (label === "PEER_BLEED") return '<span class="badge b-bleed">PEER_BLEED</span>';
+  if (label === "UNKNOWN_VOICE") return '<span class="badge b-unk">UNKNOWN_VOICE</span>';
+  return '<span class="badge b-noise">NOISE</span>';
+}
+
+function renderRoster(students) {
+  const myId = $("studentId").value.trim();
+  $("roster").innerHTML = students.map(s => {
+    const pct = Math.max(0, Math.min(100, ((s.rms_db + 60) / 50) * 100));
+    const status = s.capture_mode === "noise" ? "Đang đo ồn (3s)..." :
+                   s.capture_mode === "enroll" ? "Đang thu giọng (6s)..." :
+                   s.monitoring ? "Đang giám sát" :
+                   s.enrolled ? "Đã đăng ký Pha 0" : "Chưa đăng ký";
+    return `
+      <div class="student-box">
+        <div class="row" style="justify-content:space-between;">
+          <strong>${s.student_id}${s.student_id === myId ? " (Bạn)" : ""}</strong>
+          <span class="badge ${s.monitoring ? "b-ok" : "b-noise"}">${status}</span>
+        </div>
+        <div class="sub" style="margin-top:4px;">
+          Nền: ${s.noise_calibrated ? s.noise_floor_db + " dB" : "chưa đo"} | Mic: ${s.rms_db} dB
+        </div>
+        <div class="meter-wrap"><div class="meter-bar" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join("");
+}
+
+function addLogRow(ev) {
+  const useDebounce = $("useDebounce").checked;
+  const activeAlert = useDebounce ? ev.debounced_alert : ev.alert_type;
+  if (activeAlert === "WARNING_PROXIMITY") {
+    showBanner($("liveBanner"), "alert-bleed", `[${ev.ts}] ${ev.student_id}: ${ev.message} (khớp ${ev.best_peer_id})`);
+  } else if (activeAlert === "ALERT_UNKNOWN_SPEAKER") {
+    showBanner($("liveBanner"), "alert-unk", `[${ev.ts}] ${ev.student_id}: ${ev.message}`);
+  }
+
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td class="mono">${ev.ts}</td>
+    <td><strong>${ev.student_id}</strong></td>
+    <td>${labelBadge(ev.label)}</td>
+    <td class="mono">${ev.confidence.toFixed(3)}</td>
+    <td class="mono">${ev.metrics.sim_owner.toFixed(3)}</td>
+    <td class="mono">${ev.metrics.max_sim_peer.toFixed(3)}</td>
+    <td class="mono">${ev.metrics.self_rms_db.toFixed(1)}</td>
+    <td class="mono">${ev.metrics.max_peer_rms_db.toFixed(1)}</td>
+    <td class="mono">${ev.infer_ms}ms</td>
+    <td>${activeAlert !== "NONE" ? activeAlert : "-"}</td>
+  `;
+  const tbody = $("logBody");
+  tbody.prepend(tr);
+  while (tbody.children.length > 35) tbody.removeChild(tbody.lastChild);
+}
+
+async function joinRoom() {
+  const roomId = $("roomId").value.trim() || "phong-thi-1";
+  const studentId = $("studentId").value.trim() || "SV_A";
+  const disableAgc = $("disableAgc").checked;
+
+  mediaStream = await navigator.mediaDevices.getUserMedia({
+    audio: {
+      channelCount: 1,
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: !disableAgc,
+    }
+  });
+
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws/${encodeURIComponent(roomId)}/${encodeURIComponent(studentId)}`);
+  ws.binaryType = "arraybuffer";
+
+  ws.onopen = () => {
+    $("connStatus").className = "badge b-ok";
+    $("connStatus").textContent = `Đã nối: ${roomId} / ${studentId}`;
+    $("btnJoin").disabled = true;
+    $("btnLeave").disabled = false;
+    $("btnNoise").disabled = false;
+    $("btnEnroll").disabled = false;
+    $("btnMonitor").disabled = false;
+
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(mediaStream);
+    processor = audioCtx.createScriptProcessor(4096, 1, 1);
+    processor.onaudioprocess = (e) => {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      const pcm16k = downsampleTo16k(e.inputBuffer.getChannelData(0), audioCtx.sampleRate);
+      ws.send(pcm16k.buffer);
+    };
+    src.connect(processor);
+    processor.connect(audioCtx.destination);
+  };
+
+  ws.onmessage = (evt) => {
+    const data = JSON.parse(evt.data);
+    if (data.type === "roster") {
+      renderRoster(data.students);
+    } else if (data.type === "phase0_event") {
+      let text = data.message;
+      let cls = "alert-info";
+      if (data.bleed_warnings && data.bleed_warnings.length > 0) {
+        cls = "alert-bleed";
+        text += " | " + data.bleed_warnings.map(w => w.message).join(" ; ");
+      }
+      if (data.sim_warnings && data.sim_warnings.length > 0) {
+        cls = "alert-bleed";
+        text += " | " + data.sim_warnings.join(" ; ");
+      }
+      showBanner($("phase0Banner"), cls, text);
+    } else if (data.type === "eval") {
+      addLogRow(data);
+    }
+  };
+
+  ws.onclose = () => leaveRoom();
+}
+
+function leaveRoom() {
+  monitoring = false;
+  if (processor) { processor.disconnect(); processor = null; }
+  if (audioCtx) { audioCtx.close(); audioCtx = null; }
+  if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+  if (ws) { try { ws.close(); } catch (_) {} ws = null; }
+  $("connStatus").className = "badge b-noise";
+  $("connStatus").textContent = "Chưa kết nối";
+  $("btnJoin").disabled = false;
+  $("btnLeave").disabled = true;
+  $("btnNoise").disabled = true;
+  $("btnEnroll").disabled = true;
+  $("btnMonitor").disabled = true;
+  $("btnMonitor").textContent = "Bước 3: Bắt đầu giám sát Realtime";
+}
+
+$("btnJoin").onclick = () => joinRoom().catch(err => alert("Lỗi mở Micro: " + err.message));
+$("btnLeave").onclick = leaveRoom;
+$("btnNoise").onclick = () => ws?.send(JSON.stringify({ action: "start_noise_cal" }));
+$("btnEnroll").onclick = () => ws?.send(JSON.stringify({ action: "start_enroll" }));
+$("btnMonitor").onclick = () => {
+  monitoring = !monitoring;
+  ws?.send(JSON.stringify({ action: "set_monitoring", enabled: monitoring }));
+  $("btnMonitor").textContent = monitoring ? "Dừng giám sát Realtime" : "Bước 3: Bắt đầu giám sát Realtime";
+  $("btnMonitor").className = monitoring ? "danger" : "success";
+};
+</script>
+</body>
+</html>
