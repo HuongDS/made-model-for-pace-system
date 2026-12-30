@@ -24,3 +24,4 @@ Thumbs.db
 *.zip
 phase0_mic_integrity/work/
 phase0_mic_integrity/hf_space_bundle/
+phase0_mic_integrity/realtime_demo/cloudflared.exe
