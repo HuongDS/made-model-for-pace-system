@@ -13,13 +13,14 @@ if not exist "%PYTHON_EXE%" (
 :MENU
 cls
 echo ============================================================
-echo   PHASE 0 & MIC INTEGRITY — BENCHMARK & AUDIO TEST TOOL
+echo   PHASE 0 ^& MIC INTEGRITY - BENCHMARK ^& AUDIO TEST TOOL
 echo ============================================================
 echo   [1] Test nhanh 5 kich ban + do do tre CPU (khong can file)
 echo   [2] Test file ghi am that - 1 MAY (OWNER_OK / UNKNOWN_VOICE)
 echo   [3] Test file ghi am that - 2 MAY ngoi gan (PEER_BLEED)
 echo   [0] Thoat
 echo ============================================================
+set "CHOICE=0"
 set /p "CHOICE=Chon chuc nang (0-3): "
 
 if "%CHOICE%"=="1" goto RUN_SCENARIOS
