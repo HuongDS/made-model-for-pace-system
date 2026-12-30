@@ -24,158 +24,158 @@
     "NOISE_UNCERTAIN"
   ],
   "val": {
-    "macro_f1": 0.9615,
-    "unknown_recall": 0.9518,
-    "bleed_recall": 0.9957,
-    "bleed_as_unknown_rate": 0.0022,
-    "latency_p50_ms": 0.115,
-    "latency_p95_ms": 0.165,
+    "macro_f1": 0.9136,
+    "unknown_recall": 0.9313,
+    "bleed_recall": 0.8794,
+    "bleed_as_unknown_rate": 0.1019,
+    "latency_p50_ms": 0.099,
+    "latency_p95_ms": 0.137,
     "confusion_matrix": [
       [
-        550,
-        3,
-        44,
-        0
+        511,
+        10,
+        40,
+        8
       ],
       [
-        1,
-        462,
-        1,
-        0
+        6,
+        423,
+        49,
+        3
       ],
       [
-        9,
-        5,
-        296,
+        7,
+        11,
+        298,
+        4
+      ],
+      [
+        0,
+        1,
+        1,
+        228
+      ]
+    ],
+    "classification_report": {
+      "OWNER_OK": {
+        "precision": 0.9751908396946565,
+        "recall": 0.8980667838312829,
+        "f1-score": 0.9350411710887465,
+        "support": 569.0
+      },
+      "PEER_BLEED": {
+        "precision": 0.950561797752809,
+        "recall": 0.8794178794178794,
+        "f1-score": 0.9136069114470843,
+        "support": 481.0
+      },
+      "UNKNOWN_VOICE": {
+        "precision": 0.7680412371134021,
+        "recall": 0.93125,
+        "f1-score": 0.8418079096045198,
+        "support": 320.0
+      },
+      "NOISE_UNCERTAIN": {
+        "precision": 0.9382716049382716,
+        "recall": 0.991304347826087,
+        "f1-score": 0.9640591966173362,
+        "support": 230.0
+      },
+      "accuracy": 0.9125,
+      "macro avg": {
+        "precision": 0.9080163698747847,
+        "recall": 0.9250097527688124,
+        "f1-score": 0.9136287971894217,
+        "support": 1600.0
+      },
+      "weighted avg": {
+        "precision": 0.9210496734484075,
+        "recall": 0.9125,
+        "f1-score": 0.9141221856568612,
+        "support": 1600.0
+      }
+    }
+  },
+  "test": {
+    "macro_f1": 0.9399,
+    "unknown_recall": 0.9009,
+    "bleed_recall": 0.914,
+    "bleed_as_unknown_rate": 0.0734,
+    "latency_p50_ms": 0.096,
+    "latency_p95_ms": 0.137,
+    "confusion_matrix": [
+      [
+        539,
+        8,
+        11,
+        4
+      ],
+      [
+        4,
+        436,
+        35,
+        2
+      ],
+      [
+        8,
+        23,
+        291,
         1
       ],
       [
         0,
         0,
         0,
-        228
+        238
       ]
     ],
     "classification_report": {
       "OWNER_OK": {
-        "precision": 0.9821428571428571,
-        "recall": 0.9212730318257957,
-        "f1-score": 0.9507346585998271,
-        "support": 597.0
+        "precision": 0.9782214156079855,
+        "recall": 0.9590747330960854,
+        "f1-score": 0.9685534591194969,
+        "support": 562.0
       },
       "PEER_BLEED": {
-        "precision": 0.9829787234042553,
-        "recall": 0.9956896551724138,
-        "f1-score": 0.9892933618843683,
-        "support": 464.0
+        "precision": 0.9336188436830836,
+        "recall": 0.9140461215932913,
+        "f1-score": 0.923728813559322,
+        "support": 477.0
       },
       "UNKNOWN_VOICE": {
-        "precision": 0.8680351906158358,
-        "recall": 0.9517684887459807,
-        "f1-score": 0.9079754601226994,
-        "support": 311.0
+        "precision": 0.8635014836795252,
+        "recall": 0.9009287925696594,
+        "f1-score": 0.8818181818181818,
+        "support": 323.0
       },
       "NOISE_UNCERTAIN": {
-        "precision": 0.9956331877729258,
+        "precision": 0.9714285714285714,
         "recall": 1.0,
-        "f1-score": 0.9978118161925602,
-        "support": 228.0
+        "f1-score": 0.9855072463768116,
+        "support": 238.0
       },
-      "accuracy": 0.96,
+      "accuracy": 0.94,
       "macro avg": {
-        "precision": 0.9571974897339686,
-        "recall": 0.9671827939360476,
-        "f1-score": 0.9614538241998638,
+        "precision": 0.9366925785997915,
+        "recall": 0.9435124118147591,
+        "f1-score": 0.9399019252184531,
         "support": 1600.0
       },
       "weighted avg": {
-        "precision": 0.9621279527922576,
-        "recall": 0.96,
-        "f1-score": 0.9603138583053169,
-        "support": 1600.0
-      }
-    }
-  },
-  "test": {
-    "macro_f1": 0.9809,
-    "unknown_recall": 0.9676,
-    "bleed_recall": 0.9979,
-    "bleed_as_unknown_rate": 0.0021,
-    "latency_p50_ms": 0.102,
-    "latency_p95_ms": 0.144,
-    "confusion_matrix": [
-      [
-        544,
-        2,
-        17,
-        0
-      ],
-      [
-        0,
-        472,
-        1,
-        0
-      ],
-      [
-        8,
-        3,
-        328,
-        0
-      ],
-      [
-        0,
-        0,
-        1,
-        224
-      ]
-    ],
-    "classification_report": {
-      "OWNER_OK": {
-        "precision": 0.9855072463768116,
-        "recall": 0.9662522202486679,
-        "f1-score": 0.9757847533632287,
-        "support": 563.0
-      },
-      "PEER_BLEED": {
-        "precision": 0.989517819706499,
-        "recall": 0.9978858350951374,
-        "f1-score": 0.9936842105263158,
-        "support": 473.0
-      },
-      "UNKNOWN_VOICE": {
-        "precision": 0.9452449567723343,
-        "recall": 0.967551622418879,
-        "f1-score": 0.956268221574344,
-        "support": 339.0
-      },
-      "NOISE_UNCERTAIN": {
-        "precision": 1.0,
-        "recall": 0.9955555555555555,
-        "f1-score": 0.9977728285077951,
-        "support": 225.0
-      },
-      "accuracy": 0.98,
-      "macro avg": {
-        "precision": 0.9800675057139112,
-        "recall": 0.9818113083295599,
-        "f1-score": 0.9808775034929209,
-        "support": 1600.0
-      },
-      "weighted avg": {
-        "precision": 0.9802003429857128,
-        "recall": 0.98,
-        "f1-score": 0.980033288281501,
+        "precision": 0.9407547520231283,
+        "recall": 0.94,
+        "f1-score": 0.9402023034111923,
         "support": 1600.0
       }
     }
   },
   "sla": {
-    "passed_all": true,
+    "passed_all": false,
     "checks": {
       "macro_f1": true,
       "unknown_recall": true,
       "bleed_recall": true,
-      "bleed_as_unknown_rate": true,
+      "bleed_as_unknown_rate": false,
       "p95_latency_ms": true
     }
   }
