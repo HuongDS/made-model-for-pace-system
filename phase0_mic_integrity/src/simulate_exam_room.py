@@ -165,14 +165,28 @@ def apply_noise_and_agc(
     sr: int,
     rng: random.Random,
 ) -> Tuple[np.ndarray, List[float]]:
-    """Add independent room/device noise to each mic and optionally simulate WebRTC AGC."""
+    """Calibrate room-captured signals to realistic laptop mic levels, add per-mic
+    hardware gain jitter, independent room/device noise, and optional WebRTC AGC."""
     n_mics, n_samples = mic_signals.shape
+
+    # 1. Calibrate overall room capture so the loudest active mic lands in realistic
+    # laptop speech range [-26, -13] dBFS (prevents pyroomacoustics scale artifacts).
+    raw_rms = [rms_db(mic_signals[i]) for i in range(n_mics)]
+    max_raw_db = max(raw_rms)
+    if max_raw_db > -60.0:
+        target_peak_db = rng.uniform(-26.0, -13.0)
+        global_gain = 10.0 ** ((target_peak_db - max_raw_db) / 20.0)
+        mic_signals = mic_signals * global_gain
+
     out = np.zeros_like(mic_signals)
     noise_floors = []
 
     for i in range(n_mics):
-        sig = mic_signals[i]
-        noise_db = rng.uniform(-52.0, -34.0)
+        # 2. Per-laptop hardware microphone sensitivity jitter (-6 dB to +6 dB)
+        hw_gain_db = rng.uniform(-6.0, 6.0)
+        sig = mic_signals[i] * (10.0 ** (hw_gain_db / 20.0))
+
+        noise_db = rng.uniform(-52.0, -36.0)
         if noise_paths and rng.random() < 0.85:
             n_wav = load_wav(rng.choice(noise_paths), sr)
             n_wav = crop_or_pad(n_wav, n_samples, rng)
@@ -182,11 +196,11 @@ def apply_noise_and_agc(
 
         mixed = sig + n_wav
 
-        # Simulate WebRTC AGC boosting quiet channels (a major real-world trap!)
+        # 3. Simulate WebRTC AGC boosting quiet channels (a major real-world trap!)
         if rng.random() < agc_prob:
             cur_db = rms_db(mixed)
             if cur_db < -24.0:
-                boost = min(rng.uniform(4.0, 12.0), -20.0 - cur_db)
+                boost = min(rng.uniform(4.0, 12.0), -18.0 - cur_db)
                 mixed = np.clip(mixed * (10.0 ** (boost / 20.0)), -1.0, 1.0)
                 noise_db += boost * 0.6
 
@@ -350,6 +364,13 @@ def generate_split(
                 intr_sig = crop_or_pad(load_wav(rng.choice(eval_utts[intruder_spk]), sr), n_win, rng)
                 intr_sig = normalize_rms(intr_sig, rng.uniform(-24.0, -14.0))
                 active_sources.append((intr_pos, intr_sig))
+                # 20% hard negative: another peer in the room is also speaking softly far away
+                # so the model relies on speaker identity + energy ratio, not just peer silence
+                if rng.random() < 0.20:
+                    far_peer = rng.randint(1, num_students - 1)
+                    far_sig = crop_or_pad(load_wav(rng.choice(eval_utts[session_spks[far_peer]]), sr), n_win, rng)
+                    far_sig = normalize_rms(far_sig, rng.uniform(-30.0, -22.0))
+                    active_sources.append((mouths[far_peer], far_sig))
 
             elif label == "NOISE_UNCERTAIN":
                 # Pure room noise or ultra-short speech fragment (<0.25s)
