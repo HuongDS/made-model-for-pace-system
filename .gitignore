@@ -17,3 +17,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Large datasets & training work dirs
+*.tar.gz
+*.tgz
+*.zip
+phase0_mic_integrity/work/

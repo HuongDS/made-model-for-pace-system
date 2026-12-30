@@ -1,0 +1,86 @@
+project: phase0_mic_integrity
+seed: 42
+sample_rate: 16000
+
+paths:
+  work_dir: work              # Trên Kaggle tự map sang /kaggle/working/work
+  raw_data_dir: work/raw_data
+  manifest_dir: work/manifests
+  feature_dir: work/features
+  artifact_dir: work/artifacts
+
+data_sources:
+  vivos:
+    enabled: true
+    hf_datasets: ["ailab-hcmus/vivos", "Martha-987/vivos"]
+    max_speakers: 65          # Toàn bộ 65 người nói của VIVOS
+    max_utts_per_speaker: 40
+
+  common_voice_vi:
+    enabled: true             # Dùng cả Mozilla Data Collective (Kaggle Input) + Mirror Parquet v22/v26
+    mdc_local_dir: "auto"     # "auto" tự quét validated.tsv + clips/ trong /kaggle/input/ (hoặc điền đường dẫn cụ thể)
+    hf_datasets: ["fsicoli/common_voice_22_0", "deepdml/common_voice_26_0"]
+    language: "vi"
+    max_speakers: 180
+    max_utts_per_speaker: 15
+
+  rirs_noises:
+    enabled: true
+    url: "https://www.openslr.org/resources/28/rirs_noises.zip"
+
+  musan:
+    enabled: true
+    url: "https://www.openslr.org/resources/17/musan.tar.gz"
+    extract_subdirs: ["musan/noise"]   # Chỉ giải nén noise để tiết kiệm dung lượng Kaggle
+
+split:
+  # Speaker-disjoint split: người nói trong val/test KHÔNG BAO GIỜ xuất hiện trong train
+  train_speaker_ratio: 0.70
+  val_speaker_ratio: 0.15
+  test_speaker_ratio: 0.15
+
+campp:
+  # WeSpeaker pretrained model: 'chinese' dùng backbone CAM++ rất mạnh cho giọng châu Á/VN
+  wespeaker_lang: "chinese"
+  device: "auto"              # 'auto' -> ưu tiên CUDA GPU trên Kaggle
+
+simulation:
+  num_students_range: [4, 5]
+  window_sec: 1.5
+  enroll_sec: 6.0
+  samples_per_split:
+    train: 8000
+    val: 1600
+    test: 1600
+  class_ratios:
+    OWNER_OK: 0.35
+    PEER_BLEED: 0.30
+    UNKNOWN_VOICE: 0.20
+    NOISE_UNCERTAIN: 0.15
+  room_dims_m:
+    length_range: [5.0, 9.0]
+    width_range: [4.0, 7.0]
+    height_range: [2.8, 3.6]
+    rt60_range: [0.25, 0.75]
+  bleed_distance_m: [0.6, 1.5]      # Khoảng cách ngồi quá gần nhau
+  normal_distance_m: [2.2, 4.0]     # Khoảng cách ngồi chuẩn
+  snr_db_range: [5.0, 25.0]
+  simulate_agc_prob: 0.35           # Mô phỏng 35% ca máy SV bật WebRTC AGC
+
+model:
+  type: "lightgbm"            # Options: "lightgbm", "mlp", "logreg"
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.85
+    colsample_bytree: 0.85
+    class_weight: "balanced"
+    random_state: 42
+
+sla:
+  min_macro_f1: 0.90
+  min_unknown_recall: 0.88
+  min_bleed_recall: 0.90
+  max_bleed_as_unknown_rate: 0.05   # Tỷ lệ báo nhầm Ngồi gần -> Giọng lạ < 5%
+  max_p95_latency_ms: 5.0           # Chạy ONNX trên CPU < 5ms
