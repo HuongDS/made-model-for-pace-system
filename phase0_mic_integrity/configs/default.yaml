@@ -39,10 +39,11 @@ split:
   val_speaker_ratio: 0.15
   test_speaker_ratio: 0.15
 
-campp:
-  # WeSpeaker pretrained model: 'chinese' dùng backbone CAM++ rất mạnh cho giọng châu Á/VN
-  wespeaker_lang: "chinese"
-  device: "auto"              # 'auto' -> ưu tiên CUDA GPU trên Kaggle
+speaker_embedding:
+  # Đồng bộ 100% với WhisperLiveKit-PACE (whisperlivekit/pace/voiceprint.py)
+  hf_repo: "onnx-community/wespeaker-voxceleb-resnet34-LM"
+  onnx_filename: "onnx/model.onnx"
+  device: "auto"              # 'auto' -> ưu tiên CUDAExecutionProvider nếu có GPU, else CPUExecutionProvider
 
 simulation:
   num_students_range: [4, 5]

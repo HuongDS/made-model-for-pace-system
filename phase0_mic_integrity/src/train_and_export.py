@@ -225,7 +225,9 @@ def main() -> None:
         "id_to_label": ID_TO_LABEL,
         "sample_rate": cfg["sample_rate"],
         "window_sec": cfg["simulation"]["window_sec"],
-        "campp_lang": cfg["campp"]["wespeaker_lang"],
+        "speaker_embedding_repo": cfg.get("speaker_embedding", {}).get(
+            "hf_repo", "onnx-community/wespeaker-voxceleb-resnet34-LM"
+        ),
     }
     (art_dir / "metadata.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding="utf-8")
 

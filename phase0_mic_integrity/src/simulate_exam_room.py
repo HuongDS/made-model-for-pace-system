@@ -406,9 +406,11 @@ def main() -> None:
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
     rng = random.Random(int(cfg.get("seed", 42)))
 
+    emb_cfg = cfg.get("speaker_embedding", {})
     extractor = CAMPPExtractor(
-        lang=cfg["campp"]["wespeaker_lang"],
-        device=cfg["campp"]["device"],
+        hf_repo=emb_cfg.get("hf_repo", "onnx-community/wespeaker-voxceleb-resnet34-LM"),
+        onnx_filename=emb_cfg.get("onnx_filename", "onnx/model.onnx"),
+        device=emb_cfg.get("device", "auto"),
     )
 
     for split_name in ["train", "val", "test"]:
