@@ -1,6 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
+set "HF_HUB_DISABLE_SYMLINKS_WARNING=1"
 cd /d "%~dp0..\.."
 
 set "PYTHON_EXE=case-01\harness\.venv\Scripts\python.exe"

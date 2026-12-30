@@ -34,8 +34,24 @@ EPS = 1e-8
 
 
 def load_mono_16k(path: str) -> np.ndarray:
-    wav, _ = librosa.load(path, sr=SR, mono=True)
-    return wav.astype(np.float32)
+    try:
+        wav, _ = librosa.load(path, sr=SR, mono=True)
+        return wav.astype(np.float32)
+    except Exception:
+        # Fallback to PyAV (bundled FFmpeg) for .m4a, .aac, .mp4, .webm, .mp3 on Windows
+        import av
+
+        with av.open(path) as container:
+            stream = container.streams.audio[0]
+            resampler = av.audio.resampler.AudioResampler(format="fltp", layout="mono", rate=SR)
+            chunks = []
+            for frame in container.decode(stream):
+                for resampled in resampler.resample(frame):
+                    arr = resampled.to_ndarray()
+                    chunks.append(arr.reshape(-1))
+            if not chunks:
+                raise RuntimeError(f"No audio frames decoded from {path}")
+            return np.concatenate(chunks).astype(np.float32)
 
 
 def rms_db(wav: np.ndarray) -> float:
