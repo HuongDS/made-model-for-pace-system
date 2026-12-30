@@ -12,14 +12,14 @@ paths:
 data_sources:
   vivos:
     enabled: true
-    hf_datasets: ["ailab-hcmus/vivos", "Martha-987/vivos"]
+    url: "https://zenodo.org/records/7068130/files/vivos.tar.gz?download=1"
     max_speakers: 65          # Toàn bộ 65 người nói của VIVOS
     max_utts_per_speaker: 40
 
   common_voice_vi:
-    enabled: true             # Dùng cả Mozilla Data Collective (Kaggle Input) + Mirror Parquet v22/v26
-    mdc_local_dir: "auto"     # "auto" tự quét validated.tsv + clips/ trong /kaggle/input/ (hoặc điền đường dẫn cụ thể)
-    hf_datasets: ["fsicoli/common_voice_22_0", "deepdml/common_voice_26_0"]
+    enabled: true             # Tự động đọc + giải nén Mozilla Data Collective từ /kaggle/input/
+    mdc_local_dir: "auto"     # Quét validated.tsv + clips/ hoặc file *cv-corpus*.tar.gz trong /kaggle/input/
+    hf_datasets: ["deepdml/common_voice_26_0"]  # Chỉ dùng thêm nếu có HF_TOKEN
     language: "vi"
     max_speakers: 180
     max_utts_per_speaker: 15

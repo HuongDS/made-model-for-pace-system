@@ -65,53 +65,42 @@ def save_wav_16k(audio_array: np.ndarray, orig_sr: int, out_path: Path, target_s
 
 
 def prepare_vivos(cfg: Dict[str, Any], raw_dir: Path, target_sr: int) -> List[Dict[str, Any]]:
-    from datasets import load_dataset
-
     vivos_cfg = cfg["data_sources"]["vivos"]
     if not vivos_cfg.get("enabled", True):
         return []
 
-    out_dir = raw_dir / "vivos"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    candidates = vivos_cfg.get("hf_datasets") or [vivos_cfg.get("hf_dataset", "Martha-987/vivos")]
+    vivos_root = raw_dir / "vivos"
+    if not (vivos_root / "train" / "waves").exists():
+        url = vivos_cfg.get("url", "https://zenodo.org/records/7068130/files/vivos.tar.gz?download=1")
+        tar_path = download_file(url, raw_dir / "vivos.tar.gz")
+        print(f"[VIVOS] Extracting {tar_path} -> {raw_dir} ...")
+        with tarfile.open(tar_path, "r:gz") as tf:
+            tf.extractall(path=raw_dir)
+        tar_path.unlink(missing_ok=True)
 
     records: List[Dict[str, Any]] = []
     per_spk_count: Dict[str, int] = defaultdict(int)
     max_speakers = int(vivos_cfg.get("max_speakers", 65))
     max_utts = int(vivos_cfg.get("max_utts_per_speaker", 40))
 
-    loaded_repo = None
-    for repo_id in candidates:
-        try:
-            print(f"[VIVOS] Trying {repo_id} ...")
-            ds_dict = load_dataset(repo_id)
-            loaded_repo = (repo_id, ds_dict)
-            break
-        except Exception as exc:
-            print(f"[VIVOS] Could not load {repo_id}: {exc}")
-
-    if loaded_repo is None:
-        print("[VIVOS] All VIVOS mirrors failed; skipping VIVOS.")
-        return []
-
-    repo_id, ds_dict = loaded_repo
-    print(f"[VIVOS] Loaded {repo_id} with splits: {list(ds_dict.keys())}")
-    for split_name, ds in ds_dict.items():
-        for idx, row in enumerate(tqdm(ds, desc=f"VIVOS-{split_name}")):
-            spk = str(row.get("speaker_id", "unknown"))
+    for split_name in ["train", "test"]:
+        waves_dir = vivos_root / split_name / "waves"
+        if not waves_dir.exists():
+            continue
+        wav_files = sorted(waves_dir.rglob("*.wav"))
+        for wav_path in tqdm(wav_files, desc=f"VIVOS-{split_name}"):
+            spk = wav_path.parent.name
             spk_key = f"vivos_{spk}"
             if spk_key not in per_spk_count and len(per_spk_count) >= max_speakers:
                 continue
             if per_spk_count[spk_key] >= max_utts:
                 continue
 
-            audio = row["audio"]
-            wav_path = out_dir / spk_key / f"{split_name}_{idx:05d}.wav"
-            if wav_path.exists():
-                dur = float(sf.info(str(wav_path)).duration)
-            else:
-                dur = save_wav_16k(audio["array"], int(audio["sampling_rate"]), wav_path, target_sr)
-
+            try:
+                info = sf.info(str(wav_path))
+                dur = float(info.duration)
+            except Exception:
+                continue
             if dur < 1.2:
                 continue
 
@@ -124,15 +113,18 @@ def prepare_vivos(cfg: Dict[str, Any], raw_dir: Path, target_sr: int) -> List[Di
                     "duration_sec": round(dur, 3),
                 }
             )
+
     print(f"[VIVOS] Collected {len(records)} utterances from {len(per_spk_count)} speakers.")
     return records
 
 
-def find_mdc_common_voice_root(mdc_local_dir: str) -> Path | None:
-    """Locate extracted Mozilla Data Collective folder containing validated.tsv + clips/."""
+def find_mdc_common_voice_root(mdc_local_dir: str, raw_dir: Path) -> Path | None:
+    """Locate extracted Mozilla Data Collective folder (or auto-extract .tar.gz) in /kaggle/input/."""
     if not mdc_local_dir:
         return None
     search_roots = [Path("/kaggle/input")] if mdc_local_dir == "auto" else [Path(mdc_local_dir)]
+
+    # 1. Check already-extracted validated.tsv + clips/
     for root in search_roots:
         if not root.exists():
             continue
@@ -140,6 +132,28 @@ def find_mdc_common_voice_root(mdc_local_dir: str) -> Path | None:
             clips_dir = tsv_path.parent / "clips"
             if clips_dir.is_dir():
                 return tsv_path.parent
+
+    # 2. Check if already extracted into work/raw_data/mdc_extracted
+    extract_dir = raw_dir / "mdc_extracted"
+    if extract_dir.exists():
+        for tsv_path in extract_dir.rglob("validated.tsv"):
+            if (tsv_path.parent / "clips").is_dir():
+                return tsv_path.parent
+
+    # 3. Auto-extract .tar.gz archive from /kaggle/input/ (e.g. cv-corpus-28.0-...-vi.tar.gz)
+    for root in search_roots:
+        if not root.exists():
+            continue
+        archives = list(root.rglob("*.tar.gz")) + list(root.rglob("*.tgz"))
+        for arc in archives:
+            print(f"[COMMON_VOICE_MDC] Extracting archive {arc} -> {extract_dir} ...")
+            extract_dir.mkdir(parents=True, exist_ok=True)
+            with tarfile.open(arc, "r:gz") as tf:
+                tf.extractall(path=extract_dir)
+            for tsv_path in extract_dir.rglob("validated.tsv"):
+                if (tsv_path.parent / "clips").is_dir():
+                    return tsv_path.parent
+
     return None
 
 
@@ -160,7 +174,7 @@ def prepare_common_voice_vi(cfg: Dict[str, Any], raw_dir: Path, target_sr: int) 
     max_utts = int(cv_cfg.get("max_utts_per_speaker", 15))
 
     # --- Source A: Mozilla Data Collective (local / Kaggle Input) ---
-    mdc_root = find_mdc_common_voice_root(str(cv_cfg.get("mdc_local_dir", "auto")))
+    mdc_root = find_mdc_common_voice_root(str(cv_cfg.get("mdc_local_dir", "auto")), raw_dir)
     if mdc_root is not None:
         tsv_path = mdc_root / "validated.tsv"
         clips_dir = mdc_root / "clips"
@@ -216,60 +230,61 @@ def prepare_common_voice_vi(cfg: Dict[str, Any], raw_dir: Path, target_sr: int) 
     else:
         print("[COMMON_VOICE_MDC] No local/Kaggle MDC folder found -> will use HF mirror only.")
 
-    # --- Source B: HuggingFace Parquet Mirror (v22/v26), deduplicated by client_id + clip_name ---
-    from datasets import load_dataset
-
+    # --- Source B: Optional HuggingFace Mirror (only if HF_TOKEN is set) ---
     hf_token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-    candidates = cv_cfg.get("hf_datasets") or [cv_cfg.get("hf_dataset", "fsicoli/common_voice_22_0")]
-    lang = cv_cfg.get("language", "vi")
+    if hf_token and cv_cfg.get("hf_datasets"):
+        from datasets import load_dataset
 
-    ds = None
-    for repo_id in candidates:
-        try:
-            print(f"[COMMON_VOICE_HF] Trying streaming {repo_id} ({lang}) ...")
-            ds = load_dataset(repo_id, lang, split="train", token=hf_token, streaming=True)
-            _ = next(iter(ds))
-            ds = load_dataset(repo_id, lang, split="train", token=hf_token, streaming=True)
-            print(f"[COMMON_VOICE_HF] Connected to {repo_id} ({lang})")
-            break
-        except Exception as exc:
-            print(f"[COMMON_VOICE_HF] Could not load {repo_id}: {exc}")
-            ds = None
+        candidates = cv_cfg.get("hf_datasets", [])
+        lang = cv_cfg.get("language", "vi")
 
-    if ds is not None:
-        for idx, row in enumerate(tqdm(ds, desc="CommonVoice-HF")):
-            client_id = str(row.get("client_id", "")).strip()[:12]
-            if not client_id:
-                continue
-            clip_name = Path(str(row.get("path", f"hf_{idx}"))).name
-            if clip_name in seen_clip_names:
-                continue
+        ds = None
+        for repo_id in candidates:
+            try:
+                print(f"[COMMON_VOICE_HF] Trying streaming {repo_id} ({lang}) ...")
+                ds = load_dataset(repo_id, lang, split="train", token=hf_token, streaming=True)
+                _ = next(iter(ds))
+                ds = load_dataset(repo_id, lang, split="train", token=hf_token, streaming=True)
+                print(f"[COMMON_VOICE_HF] Connected to {repo_id} ({lang})")
+                break
+            except Exception as exc:
+                print(f"[COMMON_VOICE_HF] Could not load {repo_id}: {exc}")
+                ds = None
 
-            spk_key = f"cv_{client_id}"
-            if spk_key not in per_spk_count and len(per_spk_count) >= max_speakers:
-                if all(c >= max_utts for c in per_spk_count.values()):
-                    break
-                continue
-            if per_spk_count[spk_key] >= max_utts:
-                continue
+        if ds is not None:
+            for idx, row in enumerate(tqdm(ds, desc="CommonVoice-HF")):
+                client_id = str(row.get("client_id", "")).strip()[:12]
+                if not client_id:
+                    continue
+                clip_name = Path(str(row.get("path", f"hf_{idx}"))).name
+                if clip_name in seen_clip_names:
+                    continue
 
-            audio = row["audio"]
-            wav_path = out_dir / spk_key / f"hf_{idx:06d}.wav"
-            dur = save_wav_16k(audio["array"], int(audio["sampling_rate"]), wav_path, target_sr)
-            if dur < 1.5:
-                wav_path.unlink(missing_ok=True)
-                continue
+                spk_key = f"cv_{client_id}"
+                if spk_key not in per_spk_count and len(per_spk_count) >= max_speakers:
+                    if all(c >= max_utts for c in per_spk_count.values()):
+                        break
+                    continue
+                if per_spk_count[spk_key] >= max_utts:
+                    continue
 
-            seen_clip_names.add(clip_name)
-            per_spk_count[spk_key] += 1
-            records.append(
-                {
-                    "speaker_id": spk_key,
-                    "source": "common_voice_hf",
-                    "path": str(wav_path.resolve()),
-                    "duration_sec": round(dur, 3),
-                }
-            )
+                audio = row["audio"]
+                wav_path = out_dir / spk_key / f"hf_{idx:06d}.wav"
+                dur = save_wav_16k(audio["array"], int(audio["sampling_rate"]), wav_path, target_sr)
+                if dur < 1.5:
+                    wav_path.unlink(missing_ok=True)
+                    continue
+
+                seen_clip_names.add(clip_name)
+                per_spk_count[spk_key] += 1
+                records.append(
+                    {
+                        "speaker_id": spk_key,
+                        "source": "common_voice_hf",
+                        "path": str(wav_path.resolve()),
+                        "duration_sec": round(dur, 3),
+                    }
+                )
 
     # Keep only speakers with at least 3 utterances (need >=1 enroll + >=2 eval)
     valid_spks = {s for s, c in per_spk_count.items() if c >= 3}
