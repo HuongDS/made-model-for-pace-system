@@ -1,7 +1,7 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-cd /d "%~dp0"
+cd /d "%~dp0..\.."
 
 set "PYTHON_EXE=case-01\harness\.venv\Scripts\python.exe"
 if not exist "%PYTHON_EXE%" (
