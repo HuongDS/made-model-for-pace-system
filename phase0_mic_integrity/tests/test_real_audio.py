@@ -87,8 +87,8 @@ def main() -> None:
         "--enroll-peer",
         type=str,
         action="append",
-        required=True,
-        help="Phase 0 audio of peer student(s). Repeat flag for multiple peers.",
+        default=[],
+        help="Phase 0 audio of peer student(s) (optional; omit for 2-file same/different speaker test).",
     )
     parser.add_argument("--self-mic", type=str, required=True, help="Exam audio from owner's mic")
     parser.add_argument(
@@ -118,6 +118,8 @@ def main() -> None:
 
     self_wav = load_mono_16k(args.self_mic)
     self_nf = estimate_noise_floor_db(self_wav)
+    full_emb = extractor.extract_from_array(self_wav, SR)
+    full_sim_owner = extractor.cosine_similarity(full_emb, owner_emb)
 
     peer_wavs = [load_mono_16k(p) for p in args.peer_mic]
     peer_nfs = [estimate_noise_floor_db(w) for w in peer_wavs]
@@ -125,12 +127,16 @@ def main() -> None:
     win_len = int(args.window_sec * SR)
     step_len = int(args.step_sec * SR)
 
+    mode_str = "2-FILE (Cung nguoi / Khac nguoi)" if not peer_embs else f"MULTI-PEER ({len(peer_embs)} peers)"
     print(
-        f"\nAnalyzing {args.self_mic} ({len(self_wav)/SR:.2f}s) | "
-        f"noise_floor={self_nf:.1f} dBFS | peers={len(peer_embs)}\n"
+        f"\nMode: {mode_str} | File: {args.self_mic} ({len(self_wav)/SR:.2f}s) | "
+        f"noise_floor={self_nf:.1f} dBFS | full_sim_owner={full_sim_owner:.3f}\n"
     )
     print(f"{'Time(s)':<11} {'Label':<16} {'Conf':<6} {'SimOwn':<7} {'SimPeer':<7} {'SelfdB':<7} {'PeerdB':<7} Alert")
     print("-" * 92)
+
+    votes = {"OWNER_OK": 0, "PEER_BLEED": 0, "UNKNOWN_VOICE": 0, "NOISE_UNCERTAIN": 0}
+    sim_owner_list: List[float] = []
 
     for start in range(0, max(1, len(self_wav) - win_len + 1), step_len):
         end = start + win_len
@@ -140,12 +146,19 @@ def main() -> None:
 
         emb = extractor.extract_from_array(chunk, SR)
         sim_owner = extractor.cosine_similarity(emb, owner_emb)
+        sim_owner_list.append(sim_owner)
 
-        peer_sims = [(i, extractor.cosine_similarity(emb, pe)) for i, pe in enumerate(peer_embs)]
-        peer_sims.sort(key=lambda x: x[1], reverse=True)
-        best_peer_idx, max_sim_peer = peer_sims[0]
-        second_sim_peer = peer_sims[1][1] if len(peer_sims) > 1 else 0.0
-        enroll_sim_owner_peer = extractor.cosine_similarity(owner_emb, peer_embs[best_peer_idx])
+        if peer_embs:
+            peer_sims = [(i, extractor.cosine_similarity(emb, pe)) for i, pe in enumerate(peer_embs)]
+            peer_sims.sort(key=lambda x: x[1], reverse=True)
+            best_peer_idx, max_sim_peer = peer_sims[0]
+            second_sim_peer = peer_sims[1][1] if len(peer_sims) > 1 else 0.0
+            enroll_sim_owner_peer = extractor.cosine_similarity(owner_emb, peer_embs[best_peer_idx])
+        else:
+            best_peer_idx = 0
+            max_sim_peer = 0.20
+            second_sim_peer = 0.18
+            enroll_sim_owner_peer = 0.20
 
         self_rms = rms_db(chunk)
         vad_ratio, zcr = speech_activity_and_zcr(chunk, self_nf)
@@ -189,11 +202,26 @@ def main() -> None:
             matched_peer_rms_db=matched_peer_rms,
         )
         dec = guard.predict(feats)
+        votes[dec.label] = votes.get(dec.label, 0) + 1
         t_str = f"{start/SR:4.1f}-{end/SR:4.1f}"
         print(
             f"{t_str:<11} {dec.label:<16} {dec.confidence:<6.3f} "
             f"{sim_owner:<7.3f} {max_sim_peer:<7.3f} {self_rms:<7.1f} {max_peer_rms:<7.1f} {dec.alert_type}"
         )
+
+    print("-" * 92)
+    avg_sim = float(np.mean(sim_owner_list)) if sim_owner_list else 0.0
+    speech_votes = {k: v for k, v in votes.items() if k != "NOISE_UNCERTAIN"}
+    top_label = max(speech_votes, key=speech_votes.get) if any(speech_votes.values()) else "NOISE_UNCERTAIN"
+    verdict_map = {
+        "OWNER_OK": "CUNG 1 NGUOI (Dung giong chu may)",
+        "UNKNOWN_VOICE": "KHAC NGUOI (Phat hien giong noi la)",
+        "PEER_BLEED": "LOT GIONG BAN CUNG PHONG (Ngoi qua gan nhau)",
+        "NOISE_UNCERTAIN": "KHONG RO / NHIEU NEN (Chua du tieng noi)",
+    }
+    print(f"Thong ke cua so : {votes}")
+    print(f"Do giong TB     : {avg_sim:.3f} (Toan file: {full_sim_owner:.3f})")
+    print(f"KET LUAN        : {verdict_map[top_label]}")
 
 
 if __name__ == "__main__":
