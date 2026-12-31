@@ -22,5 +22,5 @@
   },
   "sample_rate": 16000,
   "window_sec": 1.5,
-  "speaker_embedding_repo": "onnx-community/wespeaker-voxceleb-resnet34-LM"
+  "speaker_embedding_repo": "Wespeaker/wespeaker-voxceleb-resnet293-LM"
 }
