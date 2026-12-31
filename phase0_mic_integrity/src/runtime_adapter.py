@@ -9,7 +9,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import onnxruntime as ort
 
-from src.schema import FEATURE_NAMES, ID_TO_LABEL, LABELS, MicWindowFeatures
+from src.schema import FEATURE_NAMES, ID_TO_LABEL, LABELS, MicWindowFeatures, extract_feature_vector
 
 ALERT_MAP = {
     "OWNER_OK": ("NONE", "Đúng giọng chủ máy."),
@@ -46,7 +46,7 @@ class MicIntegrityGuard:
         if isinstance(features, MicWindowFeatures):
             vec = np.asarray([features.to_vector()], dtype=np.float32)
         else:
-            vec = np.asarray([[float(features[name]) for name in FEATURE_NAMES]], dtype=np.float32)
+            vec = np.asarray([extract_feature_vector(features)], dtype=np.float32)
 
         outputs = self.sess.run(None, {self.input_name: vec})
         pred_id = int(np.asarray(outputs[0]).reshape(-1)[0])

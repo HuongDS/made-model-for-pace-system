@@ -134,6 +134,27 @@ SCENARIOS = [
             matched_peer_rms_db=-43.5,
         ),
     ),
+    (
+        "6. PEER_BLEED (Thiet bi thu nho -33/-41 dBFS nhu dien thoai/laptop that)",
+        "PEER_BLEED",
+        MicWindowFeatures(
+            sim_owner=0.26,
+            max_sim_peer=0.41,
+            second_sim_peer=0.18,
+            margin_owner_peer=-0.15,
+            sim_peer_gap=0.23,
+            enroll_sim_owner_peer=0.22,
+            self_rms_db=-41.4,
+            self_noise_floor_db=-55.0,
+            self_snr_db=13.6,
+            speech_activity_ratio=0.60,
+            zero_crossing_rate=0.07,
+            max_peer_rms_db=-33.2,
+            energy_ratio_self_peer_db=-8.2,
+            peer_vad_active_count=1.0,
+            matched_peer_rms_db=-33.2,
+        ),
+    ),
 ]
 
 

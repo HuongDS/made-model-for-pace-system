@@ -13,7 +13,7 @@ import onnxruntime as ort
 import yaml
 from sklearn.metrics import classification_report, confusion_matrix, f1_score, recall_score
 
-from src.schema import FEATURE_NAMES, ID_TO_LABEL, LABEL_TO_ID, LABELS
+from src.schema import FEATURE_NAMES, ID_TO_LABEL, LABEL_TO_ID, LABELS, extract_feature_vector
 
 
 def load_xy(jsonl_path: Path) -> Tuple[np.ndarray, np.ndarray]:
@@ -23,8 +23,7 @@ def load_xy(jsonl_path: Path) -> Tuple[np.ndarray, np.ndarray]:
             if not line.strip():
                 continue
             row = json.loads(line)
-            feats = row["features"]
-            xs.append([float(feats[name]) for name in FEATURE_NAMES])
+            xs.append(extract_feature_vector(row["features"]))
             ys.append(int(row["label_id"]))
     return np.asarray(xs, dtype=np.float32), np.asarray(ys, dtype=np.int64)
 
@@ -36,6 +35,12 @@ def train_model(x_train: np.ndarray, y_train: np.ndarray, cfg: Dict[str, Any]) -
         from lightgbm import LGBMClassifier
 
         params = cfg["model"].get("lightgbm", {})
+        raw_cw = params.get("class_weight", "balanced")
+        if isinstance(raw_cw, dict):
+            class_weight = {int(k): float(v) for k, v in raw_cw.items()}
+        else:
+            class_weight = raw_cw
+
         clf = LGBMClassifier(
             objective="multiclass",
             num_class=len(LABELS),
@@ -47,7 +52,7 @@ def train_model(x_train: np.ndarray, y_train: np.ndarray, cfg: Dict[str, Any]) -
             reg_lambda=float(params.get("reg_lambda", 2.0)),
             subsample=float(params.get("subsample", 0.85)),
             colsample_bytree=float(params.get("colsample_bytree", 0.80)),
-            class_weight=params.get("class_weight", "balanced"),
+            class_weight=class_weight,
             random_state=int(params.get("random_state", 42)),
             n_jobs=-1,
             verbose=-1,
@@ -191,11 +196,13 @@ def check_sla(test_metrics: Dict[str, Any], sla_cfg: Dict[str, Any]) -> Dict[str
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Mic Integrity classifier and export ONNX.")
     parser.add_argument("--config", type=str, default="configs/default.yaml")
+    parser.add_argument("--feature-dir", type=str, default="")
+    parser.add_argument("--artifact-dir", type=str, default="")
     args = parser.parse_args()
 
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
-    feat_dir = Path(cfg["paths"]["feature_dir"])
-    art_dir = Path(cfg["paths"]["artifact_dir"])
+    feat_dir = Path(args.feature_dir) if args.feature_dir else Path(cfg["paths"]["feature_dir"])
+    art_dir = Path(args.artifact_dir) if args.artifact_dir else Path(cfg["paths"]["artifact_dir"])
     art_dir.mkdir(parents=True, exist_ok=True)
 
     x_train, y_train = load_xy(feat_dir / "train.jsonl")
