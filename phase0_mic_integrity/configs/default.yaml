@@ -40,9 +40,9 @@ split:
   test_speaker_ratio: 0.15
 
 speaker_embedding:
-  # Đồng bộ 100% với WhisperLiveKit-PACE (whisperlivekit/pace/voiceprint.py)
-  hf_repo: "onnx-community/wespeaker-voxceleb-resnet34-LM"
-  onnx_filename: "onnx/model.onnx"
+  # v4: Đồng bộ 100% với WhisperLiveKit-PACE GPU (compose.pace.yml)
+  hf_repo: "Wespeaker/wespeaker-voxceleb-resnet293-LM"
+  onnx_filename: "voxceleb_resnet293_LM.onnx"
   device: "auto"              # 'auto' -> ưu tiên CUDAExecutionProvider nếu có GPU, else CPUExecutionProvider
 
 simulation:
